@@ -1,0 +1,137 @@
+{
+  "_help": "EDIT THIS FILE ONLY. Text supports **bold** and \\n for a line break. Commit + push and the site redeploys itself.",
+
+  "site": {
+    "title": "Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions",
+    "description": "Portfolio of Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions.",
+    "logo": "PDA.",
+    "footer": [
+      "Designed with precision & modern AI craftsmanship.",
+      "Powered by Liquid Glass Architecture & Apple Human Interface Philosophy."
+    ],
+    "copyright": "© 2026 Pham Dinh Anh · All rights reserved."
+  },
+
+  "nav": {
+    "links": [
+      { "label": "About", "href": "#about" },
+      { "label": "Projects", "href": "#projects" },
+      { "label": "Skills", "href": "#skills" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "cta": { "label": "Let's Connect ↗", "href": "#contact" }
+  },
+
+  "profile": {
+    "name": "Pham Dinh Anh",
+    "greeting": "Hi, I'm",
+    "title": "AI Workflow Specialist",
+    "titleSuffix": "& Multimedia Solutions",
+    "status": "Available for new projects & AI solutions",
+    "bio": "Bridging creative design and advanced Generative AI workflows to deliver fast, high-impact digital media—from visuals and video to rapid web prototypes.",
+    "cta": [
+      { "label": "Explore Work", "href": "#projects", "style": "primary", "icon": "arrow" },
+      { "label": "Contact Me", "href": "#contact", "style": "ghost", "icon": "phone" }
+    ],
+    "metrics": [
+      { "value": "10x", "label": "Workflow Velocity" },
+      { "value": "100%", "label": "Visual Precision" },
+      { "value": "End-to-End", "label": "Visual · Video · Web" },
+      { "value": "24/7", "label": "Global Collaboration" }
+    ]
+  },
+
+  "about": {
+    "label": "About",
+    "title": "Converging Artificial Intelligence\nwith Multimedia Craftsmanship.",
+    "cardTitle": "Background & Focus",
+    "bio": "I am **Pham Dinh Anh**, specializing in architecting **Generative AI workflows** and designing high-impact multimedia digital solutions.\n\nRather than spending weeks across traditional production cycles, I engineer advanced AI models directly into the creative pipeline: from strategic ideation, hyper-detailed visual generation, and dynamic video production to rapid web prototyping. Every deliverable is refined with high-grade precision, aesthetic elegance, and measurable efficiency.",
+    "pillars": [
+      { "value": "AI-First", "label": "Automated workflows and\nrapid creative acceleration." },
+      { "value": "High-End Visuals", "label": "Uncompromising aesthetic quality\nand design standards." },
+      { "value": "Rapid Delivery", "label": "Significantly compressed\nproduction cycles." }
+    ],
+    "quote": {
+      "text": "AI does not replace human ingenuity—it amplifies creative vision, transforming complex concepts into reality at unprecedented speed.",
+      "author": "— Pham Dinh Anh · AI & Multimedia"
+    }
+  },
+
+  "skills": {
+    "label": "Capabilities",
+    "title": "Specialized Stack &\nExecution Toolkit.",
+    "groups": [
+      {
+        "title": "GENERATIVE AI & CONTENT AUTOMATION",
+        "items": [
+          "Prompt Engineering",
+          "AI Workflow Automation",
+          "AI Agents & Execution",
+          "Generative AI Tools",
+          "AI Content Writing & SEO",
+          "Audio & Voice Synthesis (ElevenLabs)",
+          "AI Image Generation",
+          "Content Repurposing",
+          "Multi-platform Social Media",
+          "Information Management"
+        ]
+      },
+      {
+        "title": "DIGITAL PRODUCTION & VIBE CODING",
+        "items": [
+          "Canva Visual Design",
+          "CapCut Video Editing",
+          "Short-form Video Creation",
+          "Vibe Coding / Rapid Prototyping",
+          "WordPress & CMS Management",
+          "HTML / CSS Customization",
+          "Presentation Design",
+          "Microsoft Office & Workspace",
+          "Data & Information Processing",
+          "Landing Page Layouts"
+        ]
+      }
+    ]
+  },
+
+  "projects": {
+    "label": "Featured Work",
+    "title": "Selected Works &\nDigital Explorations.",
+    "items": [
+      {
+        "title": "Next-Gen AI Media Pipeline",
+        "description": "End-to-end creative generation system fusing advanced AI video synthesis, dynamic visual assets, and rapid production workflows. Full case study and live showcase launching soon.",
+        "category": "AI Multimedia & Video",
+        "tags": ["Generative AI", "Video Production", "Creative Workflow", "Visual Storytelling"],
+        "comingSoon": true,
+        "link": { "label": "Request Early Access", "href": "#contact" },
+        "theme": "indigo",
+        "icon": "star"
+      },
+      {
+        "title": "Interactive Digital Prototype",
+        "description": "Modern web experiences and dynamic digital prototypes crafted with Liquid Glass optics, rapid prototyping frameworks, and fluid micro-interactions. Public release coming soon.",
+        "category": "Rapid Web & Solutions",
+        "tags": ["Web Prototyping", "Modern UI/UX", "Liquid Glass", "Interactive Tech"],
+        "comingSoon": true,
+        "link": { "label": "Request Early Access", "href": "#contact" },
+        "theme": "cyan",
+        "icon": "monitor"
+      }
+    ]
+  },
+
+  "contact": {
+    "label": "Contact",
+    "title": "Get in Touch",
+    "headline": "Have an ambitious project?\n*Let's build something extraordinary together.*",
+    "description": "I am always open to exploring Generative AI integrations, high-impact multimedia productions, and rapid digital prototyping projects. Send a message, and I will get back to you promptly.",
+    "email": "anhpham061102@gmail.com",
+    "socials": [
+      { "name": "GitHub", "icon": "github", "href": "https://github.com/daconguoisudung12-hash" },
+      { "name": "LinkedIn", "icon": "linkedin", "href": "https://linkedin.com" },
+      { "name": "X (Twitter)", "icon": "x", "href": "https://x.com" },
+      { "name": "Figma", "icon": "figma", "href": "https://figma.com" }
+    ]
+  }
+}

@@ -1,131 +1,220 @@
 {
-  "_help": "EDIT THIS FILE ONLY. Text supports **bold** and \\n for a line break. Commit + push (or edit this file on github.com) and the site redeploys itself in ~1 minute.",
+  "_help": "EDIT THIS FILE ONLY. Any text can be a plain string (same in both languages) or { \"en\": \"...\", \"vi\": \"...\" } for the EN / VI switch. Text supports **bold**, *italic* and \\n for a line break. Commit + push (or edit this file on github.com) and the site redeploys itself in ~1 minute.",
 
   "site": {
-    "title": "Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions",
-    "description": "Portfolio of Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions.",
-    "logo": "PDA.",
+    "title": {
+      "en": "Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions",
+      "vi": "Phạm Đình Anh — Chuyên gia Quy trình AI & Giải pháp Đa phương tiện"
+    },
+    "description": {
+      "en": "Portfolio of Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions.",
+      "vi": "Portfolio của Phạm Đình Anh — Chuyên gia Quy trình AI & Giải pháp Đa phương tiện."
+    },
+    "logo": { "mark": "pa", "name": { "en": "Pham Dinh Anh", "vi": "Phạm Đình Anh" } },
     "footer": [
-      "Designed with precision & modern AI craftsmanship.",
-      "Powered by Liquid Glass Architecture & Apple Human Interface Philosophy."
+      { "en": "Designed with precision & modern AI craftsmanship.", "vi": "Thiết kế tỉ mỉ cùng tay nghề AI hiện đại." },
+      { "en": "Powered by Liquid Glass Architecture & Apple Human Interface Philosophy.", "vi": "Vận hành trên kiến trúc Liquid Glass & triết lý Apple Human Interface." }
     ],
-    "copyright": "© 2026 Pham Dinh Anh · All rights reserved."
+    "copyright": { "en": "© 2026 Pham Dinh Anh · All rights reserved.", "vi": "© 2026 Phạm Đình Anh · Bảo lưu mọi quyền." }
+  },
+
+  "ui": {
+    "home": { "en": "Home", "vi": "Trang chủ" },
+    "menu": { "en": "Toggle navigation menu", "vi": "Mở / đóng menu" },
+    "langSwitch": { "en": "Switch language (English / Vietnamese)", "vi": "Chuyển ngôn ngữ (Tiếng Anh / Tiếng Việt)" },
+    "scroll": { "en": "Scroll", "vi": "Cuộn" },
+    "comingSoon": { "en": "Coming Soon", "vi": "Sắp ra mắt" },
+    "featuredComingSoon": { "en": "Featured Project — Coming Soon", "vi": "Dự án nổi bật — Sắp ra mắt" },
+    "copy": { "en": "Copy", "vi": "Sao chép" },
+    "copied": { "en": "Copied! ✓", "vi": "Đã chép! ✓" },
+    "copyHint": { "en": "Click to copy email address", "vi": "Nhấn để sao chép địa chỉ email" },
+    "sendEmail": { "en": "Send Email", "vi": "Gửi email" },
+    "connect": { "en": "Connect", "vi": "Kết nối" },
+    "formName": { "en": "Full Name", "vi": "Họ và tên" },
+    "formNamePh": { "en": "Your Name", "vi": "Tên của bạn" },
+    "formEmail": { "en": "Email Address", "vi": "Địa chỉ email" },
+    "formSubject": { "en": "Subject", "vi": "Chủ đề" },
+    "formSubjectPh": { "en": "AI Workflow / Multimedia Project / General Inquiry", "vi": "Quy trình AI / Dự án đa phương tiện / Câu hỏi chung" },
+    "formMessage": { "en": "Message", "vi": "Lời nhắn" },
+    "formMessagePh": { "en": "Tell me about your project, timeline, and goals…", "vi": "Hãy chia sẻ về dự án, thời gian và mục tiêu của bạn…" },
+    "formSend": { "en": "Send Message", "vi": "Gửi lời nhắn" },
+    "formSending": { "en": "Sending…", "vi": "Đang gửi…" },
+    "formSent": { "en": "Message Sent! ✓", "vi": "Đã gửi! ✓" }
   },
 
   "nav": {
     "links": [
-      { "label": "About", "href": "#about" },
-      { "label": "Projects", "href": "#projects" },
-      { "label": "Skills", "href": "#skills" },
-      { "label": "Contact", "href": "#contact" }
+      { "label": { "en": "About", "vi": "Giới thiệu" }, "href": "#about" },
+      { "label": { "en": "Projects", "vi": "Dự án" }, "href": "#projects" },
+      { "label": { "en": "Skills", "vi": "Kỹ năng" }, "href": "#skills" },
+      { "label": { "en": "Contact", "vi": "Liên hệ" }, "href": "#contact" }
     ],
-    "cta": { "label": "Let's Connect ↗", "href": "#contact" }
+    "cta": { "label": { "en": "Let's Connect ↗", "vi": "Kết nối ngay ↗" }, "href": "#contact" }
   },
 
   "profile": {
-    "name": "Pham Dinh Anh",
-    "greeting": "Hi, I'm",
-    "title": "AI Workflow Specialist",
-    "titleSuffix": "& Multimedia Solutions",
-    "status": "Available for new projects & AI solutions",
-    "bio": "Bridging creative design and advanced Generative AI workflows to deliver fast, high-impact digital media—from visuals and video to rapid web prototypes.",
+    "name": { "en": "Pham Dinh Anh", "vi": "Phạm Đình Anh" },
+    "greeting": { "en": "Hi, I'm", "vi": "Xin chào, tôi là" },
+    "title": { "en": "AI Workflow Specialist", "vi": "Chuyên gia Quy trình AI" },
+    "titleSuffix": { "en": "& Multimedia Solutions", "vi": "& Giải pháp Đa phương tiện" },
+    "status": { "en": "Available for new projects & AI solutions", "vi": "Sẵn sàng nhận dự án mới & giải pháp AI" },
+    "bio": {
+      "en": "Bridging creative design and advanced Generative AI workflows to deliver fast, high-impact digital media—from visuals and video to rapid web prototypes.",
+      "vi": "Kết nối thiết kế sáng tạo với quy trình Generative AI tiên tiến để tạo ra sản phẩm số nhanh và hiệu quả — từ hình ảnh, video đến các bản mẫu web."
+    },
     "cta": [
-      { "label": "Explore Work", "href": "#projects", "style": "primary", "icon": "arrow" },
-      { "label": "Contact Me", "href": "#contact", "style": "ghost", "icon": "phone" }
+      { "label": { "en": "Explore Work", "vi": "Xem dự án" }, "href": "#projects", "style": "primary", "icon": "arrow" },
+      { "label": { "en": "Contact Me", "vi": "Liên hệ tôi" }, "href": "#contact", "style": "ghost", "icon": "phone" }
     ],
     "metrics": [
-      { "value": "10x", "label": "Workflow Velocity" },
-      { "value": "100%", "label": "Visual Precision" },
-      { "value": "End-to-End", "label": "Visual · Video · Web" },
-      { "value": "24/7", "label": "Global Collaboration" }
+      { "value": "10x", "label": { "en": "Workflow Velocity", "vi": "Tốc độ quy trình" } },
+      { "value": "100%", "label": { "en": "Visual Precision", "vi": "Chuẩn xác hình ảnh" } },
+      { "value": { "en": "End-to-End", "vi": "Trọn gói" }, "label": { "en": "Visual · Video · Web", "vi": "Hình ảnh · Video · Web" } },
+      { "value": "24/7", "label": { "en": "Global Collaboration", "vi": "Hợp tác toàn cầu" } }
     ]
   },
 
   "about": {
-    "label": "About",
-    "title": "Converging Artificial Intelligence\nwith Multimedia Craftsmanship.",
-    "cardTitle": "Background & Focus",
-    "bio": "I am **Pham Dinh Anh**, specializing in architecting **Generative AI workflows** and designing high-impact multimedia digital solutions.\n\nRather than spending weeks across traditional production cycles, I engineer advanced AI models directly into the creative pipeline: from strategic ideation, hyper-detailed visual generation, and dynamic video production to rapid web prototyping. Every deliverable is refined with high-grade precision, aesthetic elegance, and measurable efficiency.",
+    "label": { "en": "About", "vi": "Giới thiệu" },
+    "title": {
+      "en": "Converging Artificial Intelligence\nwith Multimedia Craftsmanship.",
+      "vi": "Kết hợp Trí tuệ Nhân tạo\nvới tay nghề Đa phương tiện."
+    },
+    "cardTitle": { "en": "Background & Focus", "vi": "Nền tảng & Định hướng" },
+    "bio": {
+      "en": "I am **Pham Dinh Anh**, specializing in architecting **Generative AI workflows** and designing high-impact multimedia digital solutions.\n\nRather than spending weeks across traditional production cycles, I engineer advanced AI models directly into the creative pipeline: from strategic ideation, hyper-detailed visual generation, and dynamic video production to rapid web prototyping. Every deliverable is refined with high-grade precision, aesthetic elegance, and measurable efficiency.",
+      "vi": "Tôi là **Phạm Đình Anh**, chuyên xây dựng **quy trình Generative AI** và thiết kế các giải pháp số đa phương tiện có sức ảnh hưởng cao.\n\nThay vì mất hàng tuần cho chu trình sản xuất truyền thống, tôi đưa các mô hình AI tiên tiến trực tiếp vào quy trình sáng tạo: từ lên ý tưởng chiến lược, tạo hình ảnh chi tiết, sản xuất video sinh động đến dựng bản mẫu web nhanh. Mỗi sản phẩm đều được hoàn thiện với độ chính xác cao, thẩm mỹ tinh tế và hiệu quả đo lường được."
+    },
     "pillars": [
-      { "value": "AI-First", "label": "Automated workflows and\nrapid creative acceleration." },
-      { "value": "High-End Visuals", "label": "Uncompromising aesthetic quality\nand design standards." },
-      { "value": "Rapid Delivery", "label": "Significantly compressed\nproduction cycles." }
+      { "value": "AI-First", "label": { "en": "Automated workflows and\nrapid creative acceleration.", "vi": "Quy trình tự động và\ntăng tốc sáng tạo." } },
+      { "value": { "en": "High-End Visuals", "vi": "Hình ảnh cao cấp" }, "label": { "en": "Uncompromising aesthetic quality\nand design standards.", "vi": "Chất lượng thẩm mỹ và\nchuẩn mực thiết kế cao." } },
+      { "value": { "en": "Rapid Delivery", "vi": "Bàn giao nhanh" }, "label": { "en": "Significantly compressed\nproduction cycles.", "vi": "Rút ngắn đáng kể\nchu kỳ sản xuất." } }
     ],
     "quote": {
-      "text": "AI does not replace human ingenuity—it amplifies creative vision, transforming complex concepts into reality at unprecedented speed.",
-      "author": "— Pham Dinh Anh · AI & Multimedia"
+      "text": {
+        "en": "AI does not replace human ingenuity—it amplifies creative vision, transforming complex concepts into reality at unprecedented speed.",
+        "vi": "AI không thay thế sự sáng tạo của con người — nó khuếch đại tầm nhìn, biến những ý tưởng phức tạp thành hiện thực với tốc độ chưa từng có."
+      },
+      "author": { "en": "— Pham Dinh Anh · AI & Multimedia", "vi": "— Phạm Đình Anh · AI & Đa phương tiện" }
     }
   },
 
   "skills": {
-    "label": "Capabilities",
-    "title": "Specialized Stack &\nExecution Toolkit.",
+    "label": { "en": "Capabilities", "vi": "Năng lực" },
+    "title": { "en": "Specialized Stack &\nExecution Toolkit.", "vi": "Công cụ chuyên môn &\nBộ kỹ năng thực thi." },
     "groups": [
       {
-        "title": "GENERATIVE AI & CONTENT AUTOMATION",
+        "title": { "en": "GENERATIVE AI & CONTENT AUTOMATION", "vi": "GENERATIVE AI & TỰ ĐỘNG HÓA NỘI DUNG" },
         "items": [
           "Prompt Engineering",
-          "AI Workflow Automation",
-          "AI Agents & Execution",
-          "Generative AI Tools",
-          "AI Content Writing & SEO",
-          "Audio & Voice Synthesis (ElevenLabs)",
-          "AI Image Generation",
-          "Content Repurposing",
-          "Multi-platform Social Media",
-          "Information Management"
+          { "en": "AI Workflow Automation", "vi": "Tự động hóa quy trình AI" },
+          { "en": "AI Agents & Execution", "vi": "AI Agent & thực thi tác vụ" },
+          { "en": "Generative AI Tools", "vi": "Công cụ Generative AI" },
+          { "en": "AI Content Writing & SEO", "vi": "Viết nội dung AI & SEO" },
+          { "en": "Audio & Voice Synthesis (ElevenLabs)", "vi": "Tổng hợp âm thanh & giọng nói (ElevenLabs)" },
+          { "en": "AI Image Generation", "vi": "Tạo ảnh bằng AI" },
+          { "en": "Content Repurposing", "vi": "Tái sử dụng nội dung" },
+          { "en": "Multi-platform Social Media", "vi": "Mạng xã hội đa nền tảng" },
+          { "en": "Information Management", "vi": "Quản lý thông tin" }
         ]
       },
       {
-        "title": "DIGITAL PRODUCTION & VIBE CODING",
+        "title": { "en": "DIGITAL PRODUCTION & VIBE CODING", "vi": "SẢN XUẤT SỐ & VIBE CODING" },
         "items": [
-          "Canva Visual Design",
-          "CapCut Video Editing",
-          "Short-form Video Creation",
-          "Vibe Coding / Rapid Prototyping",
-          "WordPress & CMS Management",
-          "HTML / CSS Customization",
-          "Presentation Design",
-          "Microsoft Office & Workspace",
-          "Data & Information Processing",
-          "Landing Page Layouts"
+          { "en": "Canva Visual Design", "vi": "Thiết kế hình ảnh Canva" },
+          { "en": "CapCut Video Editing", "vi": "Dựng video CapCut" },
+          { "en": "Short-form Video Creation", "vi": "Sản xuất video ngắn" },
+          { "en": "Vibe Coding / Rapid Prototyping", "vi": "Vibe Coding / Dựng mẫu nhanh" },
+          { "en": "WordPress & CMS Management", "vi": "Quản trị WordPress & CMS" },
+          { "en": "HTML / CSS Customization", "vi": "Tùy biến HTML / CSS" },
+          { "en": "Presentation Design", "vi": "Thiết kế bài thuyết trình" },
+          { "en": "Microsoft Office & Workspace", "vi": "Microsoft Office & Workspace" },
+          { "en": "Data & Information Processing", "vi": "Xử lý dữ liệu & thông tin" },
+          { "en": "Landing Page Layouts", "vi": "Bố cục Landing Page" }
         ]
       }
     ]
   },
 
   "projects": {
-    "label": "Featured Work",
-    "title": "Selected Works &\nDigital Explorations.",
+    "label": { "en": "Featured Work", "vi": "Dự án tiêu biểu" },
+    "title": { "en": "Selected Works &\nDigital Explorations.", "vi": "Tác phẩm chọn lọc &\nKhám phá số." },
     "items": [
       {
-        "title": "Next-Gen AI Media Pipeline",
-        "description": "End-to-end creative generation system fusing advanced AI video synthesis, dynamic visual assets, and rapid production workflows. Full case study and live showcase launching soon.",
-        "category": "AI Multimedia & Video",
-        "tags": ["Generative AI", "Video Production", "Creative Workflow", "Visual Storytelling"],
+        "featured": true,
+        "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
+        "description": {
+          "en": "An 8-page A4 booklet built in **Canva** as an Upwork demo: AI-assisted imagery and a raw AI layout refined into a polished, print-ready file. Consistent margins and column grid, one heading and one body style, justified text without widows, **3 mm bleed with crop marks**, and a saddle-stitch imposition on two A3 sheets.",
+          "vi": "Booklet A4 8 trang thực hiện bằng **Canva** làm demo cho Upwork: hình ảnh hỗ trợ bởi AI và bố cục AI thô được tinh chỉnh thành file hoàn chỉnh, sẵn sàng in. Lề và lưới cột nhất quán, một kiểu tiêu đề và một kiểu nội dung, chữ căn đều không dòng mồ côi, **bleed 3 mm kèm crop marks**, cùng sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+        },
+        "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
+        "tags": [
+          "Canva",
+          { "en": "Editorial Layout", "vi": "Dàn trang" },
+          { "en": "Print-Ready PDF", "vi": "PDF sẵn sàng in" },
+          { "en": "AI-Assisted Imagery", "vi": "Hình ảnh hỗ trợ bởi AI" },
+          { "en": "Imposition", "vi": "Bình trang" }
+        ],
+        "image": {
+          "src": "assets/projects/calm-workspace/cover.jpg",
+          "alt": { "en": "Front and back cover of The Calm Workspace booklet", "vi": "Bìa trước và bìa sau của booklet The Calm Workspace" }
+        },
+        "links": [
+          { "label": { "en": "View PDF", "vi": "Xem PDF" }, "href": "assets/projects/calm-workspace/The-Calm-Workspace_DIGITAL.pdf", "icon": "file" },
+          { "label": { "en": "Page Spreads", "vi": "Các trang đôi" }, "href": "assets/projects/calm-workspace/spreads.jpg", "icon": "image" },
+          { "label": { "en": "Print Imposition", "vi": "Sơ đồ bình trang" }, "href": "assets/projects/calm-workspace/imposition.jpg", "icon": "image" }
+        ]
+      },
+      {
+        "title": { "en": "Next-Gen AI Media Pipeline", "vi": "Quy trình Media AI thế hệ mới" },
+        "description": {
+          "en": "End-to-end creative generation system fusing advanced AI video synthesis, dynamic visual assets, and rapid production workflows. Full case study and live showcase launching soon.",
+          "vi": "Hệ thống sáng tạo trọn gói kết hợp tổng hợp video AI, tài nguyên hình ảnh sinh động và quy trình sản xuất nhanh. Case study đầy đủ và bản trình diễn sẽ sớm ra mắt."
+        },
+        "category": { "en": "AI Multimedia & Video", "vi": "Đa phương tiện AI & Video" },
+        "tags": [
+          "Generative AI",
+          { "en": "Video Production", "vi": "Sản xuất video" },
+          { "en": "Creative Workflow", "vi": "Quy trình sáng tạo" },
+          { "en": "Visual Storytelling", "vi": "Kể chuyện bằng hình ảnh" }
+        ],
         "comingSoon": true,
-        "link": { "label": "Request Early Access", "href": "#contact" },
-        "theme": "indigo",
+        "link": { "label": { "en": "Request Early Access", "vi": "Đăng ký xem trước" }, "href": "#contact" },
+        "theme": "rice",
         "icon": "star"
       },
       {
-        "title": "Interactive Digital Prototype",
-        "description": "Modern web experiences and dynamic digital prototypes crafted with Liquid Glass optics, rapid prototyping frameworks, and fluid micro-interactions. Public release coming soon.",
-        "category": "Rapid Web & Solutions",
-        "tags": ["Web Prototyping", "Modern UI/UX", "Liquid Glass", "Interactive Tech"],
+        "title": { "en": "Interactive Digital Prototype", "vi": "Bản mẫu số tương tác" },
+        "description": {
+          "en": "Modern web experiences and dynamic digital prototypes crafted with Liquid Glass optics, rapid prototyping frameworks, and fluid micro-interactions. Public release coming soon.",
+          "vi": "Trải nghiệm web hiện đại và bản mẫu số sinh động với hiệu ứng kính, framework dựng mẫu nhanh và các tương tác vi mô mượt mà. Sắp ra mắt công khai."
+        },
+        "category": { "en": "Rapid Web & Solutions", "vi": "Web nhanh & Giải pháp" },
+        "tags": [
+          { "en": "Web Prototyping", "vi": "Dựng mẫu web" },
+          "Modern UI/UX",
+          "Liquid Glass",
+          { "en": "Interactive Tech", "vi": "Công nghệ tương tác" }
+        ],
         "comingSoon": true,
-        "link": { "label": "Request Early Access", "href": "#contact" },
-        "theme": "cyan",
+        "link": { "label": { "en": "Request Early Access", "vi": "Đăng ký xem trước" }, "href": "#contact" },
+        "theme": "sage",
         "icon": "monitor"
       }
     ]
   },
 
   "contact": {
-    "label": "Contact",
-    "title": "Get in Touch",
-    "headline": "Have an ambitious project?\n*Let's build something extraordinary together.*",
-    "description": "I am always open to exploring Generative AI integrations, high-impact multimedia productions, and rapid digital prototyping projects. Send a message, and I will get back to you promptly.",
+    "label": { "en": "Contact", "vi": "Liên hệ" },
+    "title": { "en": "Get in Touch", "vi": "Kết nối với tôi" },
+    "headline": {
+      "en": "Have an ambitious project?\n*Let's build something extraordinary together.*",
+      "vi": "Bạn có một dự án đầy tham vọng?\n*Hãy cùng nhau tạo nên điều khác biệt.*"
+    },
+    "description": {
+      "en": "I am always open to exploring Generative AI integrations, high-impact multimedia productions, and rapid digital prototyping projects. Send a message, and I will get back to you promptly.",
+      "vi": "Tôi luôn sẵn sàng cho các dự án tích hợp Generative AI, sản xuất đa phương tiện và dựng bản mẫu số nhanh. Hãy gửi lời nhắn, tôi sẽ phản hồi sớm nhất."
+    },
     "email": "anhpham061102@gmail.com",
     "socials": [
       { "name": "GitHub", "icon": "github", "href": "https://github.com/anhpham061102-bot" },

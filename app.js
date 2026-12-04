@@ -1,20 +1,35 @@
 /* =========================================================
    app.js — renders the page from data.json, then wires up
-   all Liquid Glass interactions (tilt, specular, reveal…).
+   all glass interactions (tilt, specular, reveal…) and the
+   EN / VI language switch.
    To change content, edit data.json — not this file.
    ========================================================= */
 (function () {
   'use strict';
 
+  const LANGS = ['en', 'vi'];
+  const STORE_KEY = 'pda-lang';
+  let lang = 'en';
+  let DATA = null;
+
   /* ---------- helpers ---------- */
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Translatable value: either a plain string or { "en": "...", "vi": "..." }
+  const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] != null ? v[lang] : v.en) : v);
   // Safe mini-markup: **bold**, *italic*, \n -> <br/>
-  const fmt = (s) => esc(s)
+  const fmt = (s) => esc(t(s))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/\n/g, '<br/>');
-  const safeHref = (h) => (/^(https?:|mailto:|#|\/|\.)/i.test(h) ? esc(h) : '#');
+  const tx = (s) => esc(t(s));
+  // Allow http(s), mailto, in-page anchors and same-site relative paths only
+  const safeHref = (h) => {
+    const v = String(t(h) || '');
+    return /^(https?:|mailto:|#|\/|\.|[\w-]+(\/|\.\w+$))/i.test(v) && !/^\s*javascript:/i.test(v) ? esc(v) : '#';
+  };
+  const opensNewTab = (h) => /^https?:/i.test(h) || /\.(pdf|jpe?g|png|webp|gif|mp4)$/i.test(h);
+  const ui = (k) => (DATA && DATA.ui && DATA.ui[k] != null ? tx(DATA.ui[k]) : '');
 
   const svg = (w, h, inner, extra = '') =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${inner}</svg>`;
@@ -25,46 +40,66 @@
     phone: () => svg(16, 16, '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.5 2 2 0 0 1 3.62 1.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.3a16 16 0 0 0 6.29 6.29l1.17-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/>'),
     send: () => svg(16, 16, '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'),
     mail: (s = 18, extra = '') => svg(s, s, '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>', extra),
-    star: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
-    monitor: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+    file: (s = 14) => svg(s, s, '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'),
+    image: (s = 14) => svg(s, s, '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>'),
+    star: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+    monitor: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
     github: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>',
     linkedin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>',
     x: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
     figma: '<svg width="16" height="18" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>'
   };
 
+  // Placeholder visuals for project cards without an image
   const THEMES = {
-    indigo: {
-      gradient: 'linear-gradient(135deg, #090a14 0%, #171b38 50%, #1e1145 100%)',
-      accent: '#a5b4fc', rgb: '99,102,241',
-      cat: 'color:var(--cyan);background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.2);'
-    },
-    cyan: {
-      gradient: 'linear-gradient(135deg, #071724 0%, #0c2d48 50%, #141b3a 100%)',
-      accent: '#67e8f9', rgb: '6,182,212',
-      cat: 'color:var(--violet);background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2);'
-    }
+    rice: { gradient: 'linear-gradient(135deg, #f7fbef 0%, #e4f3cf 55%, #cfe9a9 100%)', accent: '#3f7d20', rgb: '63,125,32' },
+    sage: { gradient: 'linear-gradient(135deg, #f6faf4 0%, #e2efdf 55%, #c9e0c4 100%)', accent: '#2f6b3a', rgb: '47,107,58' }
   };
+  THEMES.indigo = THEMES.rice; // legacy names from the dark theme
+  THEMES.cyan = THEMES.sage;
 
   /* ---------- renderers ---------- */
-  function renderNav(d) {
-    const links = d.nav.links.map((l) => `<li><a href="${safeHref(l.href)}">${esc(l.label)}</a></li>`).join('');
-    const mobile = d.nav.links.map((l) =>
-      `<li><a href="${safeHref(l.href)}" class="block py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors">${esc(l.label)}</a></li>`).join('');
+  function renderLogo(d) {
+    const logo = typeof d.site.logo === 'object' && d.site.logo ? d.site.logo : { mark: 'pa', name: d.profile.name };
     return `
-  <nav class="glass-nav" id="mainNav" role="navigation" aria-label="Main Navigation">
-    <a href="#hero" class="nav-logo" aria-label="Home">${esc(d.site.logo)}</a>
-    <ul class="nav-links" role="list">
+    <a href="#hero" class="nav-logo" aria-label="${tx(logo.name)} — ${ui('home')}">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.75" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="20" y="25.6" text-anchor="middle" font-size="17">${tx(logo.mark)}</text>
+      </svg>
+      <span class="logo-name">${tx(logo.name)}</span>
+    </a>`;
+  }
+
+  function renderLangSwitch() {
+    const on = lang === 'vi';
+    return `
+    <button type="button" class="lang-switch" id="langSwitch" role="switch" aria-checked="${on}"
+            aria-label="${ui('langSwitch')}" title="${ui('langSwitch')}">
+      <span class="lang-opt${on ? '' : ' is-active'}" lang="en">EN</span>
+      <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+      <span class="lang-opt${on ? ' is-active' : ''}" lang="vi">VI</span>
+    </button>`;
+  }
+
+  function renderNav(d) {
+    const links = d.nav.links.map((l) => `<li><a href="${safeHref(l.href)}">${tx(l.label)}</a></li>`).join('');
+    const mobile = d.nav.links.concat([d.nav.cta]).map((l) =>
+      `<li><a href="${safeHref(l.href)}">${tx(l.label)}</a></li>`).join('');
+    return `
+  <nav class="glass-nav" id="mainNav" aria-label="Main Navigation">
+    ${renderLogo(d)}
+    <ul class="nav-links">
       ${links}
-      <li><a href="${safeHref(d.nav.cta.href)}" class="nav-cta">${esc(d.nav.cta.label)}</a></li>
+      <li><a href="${safeHref(d.nav.cta.href)}" class="nav-cta">${tx(d.nav.cta.label)}</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+    ${renderLangSwitch()}
+    <button class="nav-toggle" id="navToggle" aria-label="${ui('menu')}" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
-  <div id="mobileMenu" class="fixed top-16 left-0 right-0 z-50 hidden px-6 py-4"
-       style="background:rgba(7,8,10,0.96);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,0.08);">
-    <ul class="flex flex-col gap-4">${mobile}</ul>
+  <div id="mobileMenu" class="mobile-menu">
+    <ul>${mobile}</ul>
   </div>`;
   }
 
@@ -74,26 +109,26 @@
       const cls = c.style === 'ghost' ? 'btn-ghost' : 'btn-primary';
       const icon = ICONS[c.icon] ? ICONS[c.icon]() : '';
       return c.style === 'ghost'
-        ? `<a href="${safeHref(c.href)}" class="${cls}">${icon}${esc(c.label)}</a>`
-        : `<a href="${safeHref(c.href)}" class="${cls}">${esc(c.label)}${icon}</a>`;
+        ? `<a href="${safeHref(c.href)}" class="${cls}">${icon}${tx(c.label)}</a>`
+        : `<a href="${safeHref(c.href)}" class="${cls}">${tx(c.label)}${icon}</a>`;
     }).join('');
     const metrics = p.metrics.map((m) => `
         <div class="metric-item">
-          <span class="metric-value">${esc(m.value)}</span>
-          <span class="metric-label">${esc(m.label)}</span>
+          <span class="metric-value">${tx(m.value)}</span>
+          <span class="metric-label">${tx(m.label)}</span>
         </div>`).join('');
     return `
     <section id="hero">
-      <div class="status-badge"><span class="status-dot" aria-hidden="true"></span><span>${esc(p.status)}</span></div>
+      <div class="status-badge"><span class="status-dot" aria-hidden="true"></span><span>${tx(p.status)}</span></div>
       <h1 class="hero-headline">
-        <span class="hero-greeting">${esc(p.greeting)}</span>
-        <span class="hero-name">${esc(p.name)}</span>
-        <span class="hero-tagline"><em>${esc(p.title)}</em> ${esc(p.titleSuffix)}</span>
+        <span class="hero-greeting">${tx(p.greeting)}</span>
+        <span class="hero-name">${tx(p.name)}</span>
+        <span class="hero-tagline"><em>${tx(p.title)}</em> ${tx(p.titleSuffix)}</span>
       </h1>
       <p class="hero-bio">${fmt(p.bio)}</p>
       <div class="hero-cta">${ctas}</div>
       <div class="hero-metrics">${metrics}</div>
-      <div class="scroll-indicator" aria-hidden="true"><div class="scroll-line"></div><span class="scroll-text">Scroll</span></div>
+      <div class="scroll-indicator" aria-hidden="true"><div class="scroll-line"></div><span class="scroll-text">${ui('scroll')}</span></div>
     </section>`;
   }
 
@@ -101,26 +136,26 @@
     const a = d.about;
     const pillars = a.pillars.map((p) => `
             <div class="impact-item">
-              <span class="impact-value">${esc(p.value)}</span>
+              <span class="impact-value">${tx(p.value)}</span>
               <span class="impact-label">${fmt(p.label)}</span>
             </div>`).join('');
     return `
     <section id="about">
       <div class="reveal">
-        <span class="section-label">${esc(a.label)}</span>
+        <span class="section-label">${tx(a.label)}</span>
         <h2 class="section-title">${fmt(a.title)}</h2>
       </div>
       <div class="bento-grid">
         <div class="liquid-glass-card bento-bio reveal reveal-delay-1">
-          <div class="bento-title">${esc(a.cardTitle)}</div>
+          <div class="bento-title">${tx(a.cardTitle)}</div>
           <p class="bio-text">${fmt(a.bio)}</p>
           <div class="impact-counters">${pillars}</div>
         </div>
         <div class="liquid-glass-card bento-philosophy reveal reveal-delay-2">
-          <span class="quote-mark" aria-hidden="true">"</span>
+          <span class="quote-mark" aria-hidden="true">“</span>
           <blockquote>
             <p class="quote-text">${fmt(a.quote.text)}</p>
-            <footer><span class="quote-author">${esc(a.quote.author)}</span></footer>
+            <footer><span class="quote-author">${tx(a.quote.author)}</span></footer>
           </blockquote>
         </div>
       </div>
@@ -132,13 +167,13 @@
     const cls = ['bento-skills-design', 'bento-skills-eng'];
     const groups = s.groups.map((g, i) => `
         <div class="liquid-glass-card ${cls[i % 2]} reveal reveal-delay-${(i % 2) + 1}">
-          <div class="bento-title">${esc(g.title)}</div>
-          <div class="skill-chips">${g.items.map((it) => `<span class="skill-chip">${esc(it)}</span>`).join('')}</div>
+          <div class="bento-title">${tx(g.title)}</div>
+          <div class="skill-chips">${g.items.map((it) => `<span class="skill-chip">${tx(it)}</span>`).join('')}</div>
         </div>`).join('');
     return `
     <section id="skills" style="padding-top: 0;">
       <div class="reveal">
-        <span class="section-label">${esc(s.label)}</span>
+        <span class="section-label">${tx(s.label)}</span>
         <h2 class="section-title">${fmt(s.title)}</h2>
       </div>
       <div class="bento-grid" style="margin-top: 40px;">${groups}
@@ -147,38 +182,48 @@
   }
 
   function renderProject(p, i) {
-    const t = THEMES[p.theme] || THEMES.indigo;
-    const icon = (ICONS[p.icon] || ICONS.star)(t.accent);
-    const badgeStyle = `color:${t.accent};background:rgba(${t.rgb},0.12);border-color:rgba(${t.rgb},0.25);`;
-    const visual = p.comingSoon ? `
-              <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:80%;text-align:center;">
-                <div style="width:52px;height:52px;border-radius:16px;background:rgba(${t.rgb},0.2);border:1px solid rgba(${t.rgb},0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(${t.rgb},0.3);">${icon}</div>
-                <div style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:${t.accent};font-weight:600;">Coming Soon</div>
-                <div style="height:6px;background:rgba(255,255,255,0.15);border-radius:4px;width:50%;"></div>
-              </div>` : `
-              <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:center;">
-                <div style="width:52px;height:52px;border-radius:16px;background:rgba(${t.rgb},0.2);border:1px solid rgba(${t.rgb},0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(${t.rgb},0.3);">${icon}</div>
-              </div>`;
-    const badges = (p.comingSoon
-      ? `<span class="project-badge" style="${badgeStyle}">Featured Project — Coming Soon</span>` : '') +
-      `<span class="project-badge" style="${t.cat}">${esc(p.category)}</span>`;
-    const link = p.link ? `
-            <a href="${safeHref(p.link.href)}" class="project-link"${/^https?:/i.test(p.link.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-              ${esc(p.link.label)} ${ICONS.arrowPlain()}
-            </a>` : '';
+    const th = THEMES[p.theme] || THEMES.rice;
+    const icon = (ICONS[p.icon] || ICONS.star)(th.accent);
+    const tile = `<div style="width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,0.75);border:1px solid rgba(${th.rgb},0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px rgba(${th.rgb},0.45);">${icon}</div>`;
+
+    let visual;
+    if (p.image && p.image.src) {
+      visual = `<div class="project-visual-bg"><img src="${safeHref(p.image.src)}" alt="${tx(p.image.alt || p.title)}" loading="lazy" decoding="async" /></div>`;
+    } else {
+      const inner = p.comingSoon ? `
+                <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
+                  ${tile}
+                  <div style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:${th.accent};font-weight:600;">${ui('comingSoon')}</div>
+                  <div style="height:4px;width:72px;border-radius:4px;background:rgba(${th.rgb},0.18);"></div>
+                </div>` : `<div style="position:relative;z-index:1;">${tile}</div>`;
+      visual = `<div class="project-visual-bg visual-gradient" style="background:${th.gradient};">${inner}</div>`;
+    }
+
+    const badges = (p.comingSoon ? `<span class="project-badge">${ui('featuredComingSoon')}</span>` : '') +
+      (p.category ? `<span class="project-badge${p.comingSoon ? ' is-neutral' : ''}">${tx(p.category)}</span>` : '');
+
+    const linkList = Array.isArray(p.links) ? p.links : (p.link ? [p.link] : []);
+    const links = linkList.length ? `
+            <div class="project-links">${linkList.map((l) => {
+              const href = String(t(l.href) || '');
+              const ic = l.icon && ICONS[l.icon] ? ICONS[l.icon]() : ICONS.arrowPlain();
+              return `
+              <a href="${safeHref(href)}" class="project-link"${opensNewTab(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+                ${tx(l.label)} ${ic}
+              </a>`;
+            }).join('')}
+            </div>` : '';
+
     return `
-        <div class="liquid-glass-card project-card reveal reveal-delay-${(i % 2) + 1}">
-          <div class="project-visual">
-            <div class="project-visual-bg visual-gradient" style="background: ${t.gradient};">${visual}
-            </div>
-          </div>
+        <article class="liquid-glass-card project-card${p.featured ? ' is-featured' : ''} reveal reveal-delay-${(i % 2) + 1}">
+          <div class="project-visual">${visual}</div>
           <div class="project-content">
             <div class="project-badges">${badges}</div>
-            <h3 class="project-title">${esc(p.title)}</h3>
+            <h3 class="project-title">${tx(p.title)}</h3>
             <p class="project-desc">${fmt(p.description)}</p>
-            <div class="project-tech">${(p.tags || []).map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div>${link}
+            <div class="project-tech">${(p.tags || []).map((x) => `<span class="tech-tag">${tx(x)}</span>`).join('')}</div>${links}
           </div>
-        </div>`;
+        </article>`;
   }
 
   function renderProjects(d) {
@@ -186,7 +231,7 @@
     return `
     <section id="projects">
       <div class="reveal">
-        <span class="section-label">${esc(p.label)}</span>
+        <span class="section-label">${tx(p.label)}</span>
         <h2 class="section-title">${fmt(p.title)}</h2>
       </div>
       <div class="projects-grid">${p.items.map(renderProject).join('')}
@@ -197,58 +242,59 @@
   function renderContact(d) {
     const c = d.contact;
     const mailto = 'mailto:' + encodeURIComponent(c.email).replace('%40', '@');
-    const socials = [{ name: 'Send Email', icon: 'mail', href: mailto, mail: true }, ...c.socials]
+    const socials = [{ name: DATA.ui.sendEmail, icon: 'mail', href: mailto, mail: true }, ...c.socials]
       .map((s) => `
           <a href="${safeHref(s.href)}"${s.mail ? '' : ' target="_blank" rel="noopener noreferrer"'}
-             class="social-btn" aria-label="${esc(s.name)}" role="listitem" title="${esc(s.name)}">
+             class="social-btn" aria-label="${tx(s.name)}" role="listitem" title="${tx(s.name)}">
             ${s.mail ? ICONS.mail() : (ICONS[s.icon] || '')}
           </a>`).join('');
     return `
     <section id="contact">
       <div class="reveal">
-        <span class="section-label">${esc(c.label)}</span>
+        <span class="section-label">${tx(c.label)}</span>
         <h2 class="section-title">${fmt(c.title)}</h2>
       </div>
       <div class="contact-terminal reveal reveal-delay-1">
         <div class="contact-headline">${fmt(c.headline)}</div>
         <p class="contact-desc">${fmt(c.description)}</p>
-        <div class="email-chip" id="emailChip" role="button" tabindex="0" aria-label="Click to copy email address" title="Click to copy">
-          ${ICONS.mail(16, 'style="color:var(--text-secondary);"')}
+        <div class="email-chip" id="emailChip" role="button" tabindex="0" aria-label="${ui('copyHint')}" title="${ui('copyHint')}">
+          ${ICONS.mail(16, 'style="color:var(--text-tertiary);flex-shrink:0;"')}
           <span class="email-address">${esc(c.email)}</span>
-          <span class="copy-btn" id="copyBtn">Copy</span>
+          <span class="copy-btn" id="copyBtn">${ui('copy')}</span>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-group">
-            <label for="name" class="form-label">Full Name</label>
-            <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" autocomplete="name" required />
+            <label for="name" class="form-label">${ui('formName')}</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="${ui('formNamePh')}" autocomplete="name" required />
           </div>
           <div class="form-group">
-            <label for="email" class="form-label">Email Address</label>
+            <label for="email" class="form-label">${ui('formEmail')}</label>
             <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required />
           </div>
           <div class="form-group full-width">
-            <label for="subject" class="form-label">Subject</label>
-            <input type="text" id="subject" name="subject" class="form-input" placeholder="AI Workflow / Multimedia Project / General Inquiry" />
+            <label for="subject" class="form-label">${ui('formSubject')}</label>
+            <input type="text" id="subject" name="subject" class="form-input" placeholder="${ui('formSubjectPh')}" />
           </div>
           <div class="form-group full-width">
-            <label for="message" class="form-label">Message</label>
-            <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project, timeline, and goals…" required></textarea>
+            <label for="message" class="form-label">${ui('formMessage')}</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="${ui('formMessagePh')}" required></textarea>
           </div>
           <div class="form-group full-width" style="margin-top:4px;">
-            <button type="submit" class="btn-primary" style="width:fit-content;" id="submitBtn">Send Message ${ICONS.send()}</button>
+            <button type="submit" class="btn-primary" style="width:fit-content;" id="submitBtn">${ui('formSend')} ${ICONS.send()}</button>
           </div>
         </form>
         <div class="social-dock" role="list" aria-label="Social connections">
-          <span class="social-label">Connect</span>${socials}
+          <span class="social-label">${ui('connect')}</span>${socials}
         </div>
       </div>
     </section>`;
   }
 
   function renderPage(d) {
-    document.title = d.site.title;
+    document.documentElement.lang = lang;
+    document.title = t(d.site.title);
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', d.site.description);
+    if (md) md.setAttribute('content', t(d.site.description));
 
     document.getElementById('app').innerHTML = `
   ${renderNav(d)}
@@ -261,60 +307,96 @@
   </main>
   <footer>
     <p class="footer-colophon">
-      ${d.site.footer.map(esc).join('<br/>')}<br/>
-      <span style="margin-top:4px;display:inline-block;">${esc(d.site.copyright)}</span>
+      ${d.site.footer.map(tx).join('<br/>')}<br/>
+      <span style="margin-top:4px;display:inline-block;">${tx(d.site.copyright)}</span>
     </p>
   </footer>`;
   }
 
-  /* ---------- interactions (unchanged behaviour) ---------- */
-  function initInteractions(d) {
+  /* ---------- interactions ---------- */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let observers = [];
+
+  // Once per page load: cursor glow + navbar scroll state
+  function initGlobal() {
     const cursorGlow = document.getElementById('cursorGlow');
-    let mouseX = 0, mouseY = 0, currentX = 0, currentY = 0;
-    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
-    (function animateCursor() {
-      currentX += (mouseX - currentX) * 0.08;
-      currentY += (mouseY - currentY) * 0.08;
-      cursorGlow.style.transform = `translate(${currentX}px, ${currentY}px)`;
-      requestAnimationFrame(animateCursor);
-    })();
+    if (canHover && cursorGlow) {
+      let mouseX = -999, mouseY = -999, currentX = -999, currentY = -999;
+      document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+      (function animateCursor() {
+        currentX += (mouseX - currentX) * 0.08;
+        currentY += (mouseY - currentY) * 0.08;
+        cursorGlow.style.transform = `translate(${currentX}px, ${currentY}px)`;
+        requestAnimationFrame(animateCursor);
+      })();
+    }
+    const onScroll = () => {
+      const nav = document.getElementById('mainNav');
+      if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
-    // Specular reflection
-    document.querySelectorAll('.liquid-glass-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width) * 100 + '%');
-        card.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height) * 100 + '%');
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.setProperty('--mouse-x', '50%');
-        card.style.setProperty('--mouse-y', '50%');
-      });
-    });
-    document.querySelectorAll('.skill-chip').forEach((chip) => {
-      chip.addEventListener('mousemove', (e) => {
-        const r = chip.getBoundingClientRect();
-        chip.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width * 100) + '%');
-        chip.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height * 100) + '%');
-      });
-    });
+  // After every render: bind listeners to the freshly rendered DOM
+  function bindDom(d, revealedIdx) {
+    observers.forEach((o) => o.disconnect());
+    observers = [];
 
-    // Scroll reveal
+    if (canHover) {
+      document.querySelectorAll('.liquid-glass-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width) * 100 + '%');
+          card.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height) * 100 + '%');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--mouse-x', '50%');
+          card.style.setProperty('--mouse-y', '50%');
+        });
+      });
+      document.querySelectorAll('.skill-chip').forEach((chip) => {
+        chip.addEventListener('mousemove', (e) => {
+          const r = chip.getBoundingClientRect();
+          chip.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width * 100) + '%');
+          chip.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height * 100) + '%');
+        });
+      });
+
+      // Project card 3D tilt
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          const k = card.classList.contains('is-featured') ? 2 : 4;
+          card.style.transform = `translateY(-5px) rotateX(${-dy * k}deg) rotateY(${dx * k}deg) scale(1.008)`;
+          card.style.transition = 'transform 0.1s linear, background 0.5s, box-shadow 0.5s';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s, box-shadow 0.5s';
+        });
+      });
+    }
+
+    // Scroll reveal (elements already revealed before a language swap stay visible)
     const revealEls = document.querySelectorAll('.reveal');
+    if (revealedIdx) revealEls.forEach((el, i) => { if (revealedIdx.has(i)) el.classList.add('visible'); });
     if ('IntersectionObserver' in window) {
       const ro = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting) { en.target.classList.add('visible'); ro.unobserve(en.target); }
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-      revealEls.forEach((el) => ro.observe(el));
+      revealEls.forEach((el) => { if (!el.classList.contains('visible')) ro.observe(el); });
+      observers.push(ro);
     } else {
       revealEls.forEach((el) => el.classList.add('visible'));
     }
 
-    // Navbar scroll state
-    const nav = document.getElementById('mainNav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    // Navbar state for the new nav element
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
 
     // Mobile nav
     const navToggle = document.getElementById('navToggle');
@@ -329,14 +411,17 @@
       navToggle.setAttribute('aria-expanded', 'false');
     }));
 
+    // Language switch
+    document.getElementById('langSwitch').addEventListener('click', () => setLang(lang === 'en' ? 'vi' : 'en'));
+
     // Email copy
     const emailChip = document.getElementById('emailChip');
     const copyBtn = document.getElementById('copyBtn');
     const EMAIL = d.contact.email;
     const flash = () => {
-      copyBtn.textContent = 'Copied! ✓';
+      copyBtn.textContent = t(d.ui.copied);
       copyBtn.classList.add('copied');
-      setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 2200);
+      setTimeout(() => { copyBtn.textContent = t(d.ui.copy); copyBtn.classList.remove('copied'); }, 2200);
     };
     function copyEmail() {
       const fallback = () => {
@@ -357,7 +442,7 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(); }
     });
 
-    // Contact form (simulated)
+    // Contact form (simulated — no backend yet)
     const form = document.getElementById('contactForm');
     const btn = document.getElementById('submitBtn');
     const btnHTML = btn.innerHTML;
@@ -365,51 +450,69 @@
       e.preventDefault();
       btn.disabled = true;
       btn.style.opacity = '0.6';
-      btn.innerHTML = 'Sending…';
+      btn.textContent = t(d.ui.formSending);
       setTimeout(() => {
         btn.style.opacity = '1';
-        btn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-        btn.innerHTML = 'Message Sent! ✓';
+        btn.style.background = 'linear-gradient(135deg, #22a05a 0%, #3f7d20 100%)';
+        btn.textContent = t(d.ui.formSent);
         form.reset();
         setTimeout(() => { btn.disabled = false; btn.style.background = ''; btn.innerHTML = btnHTML; }, 3000);
       }, 1400);
     });
 
     // Active nav link
-    const navLinks = document.querySelectorAll('.nav-links a');
+    const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
     const so = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        navLinks.forEach((l) => {
-          l.style.color = l.getAttribute('href') === '#' + en.target.id ? 'var(--text-primary)' : '';
-        });
+        navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
       });
-    }, { threshold: 0.4 });
+    }, { rootMargin: '-45% 0px -50% 0px' }); // section crossing the middle of the viewport
     document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
+    observers.push(so);
+  }
 
-    // Project card 3D tilt
-    document.querySelectorAll('.project-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-        card.style.transform = `translateY(-5px) rotateX(${-dy * 4}deg) rotateY(${dx * 4}deg) scale(1.012)`;
-        card.style.transition = 'transform 0.1s linear, background 0.5s, box-shadow 0.5s';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-        card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s, box-shadow 0.5s';
-      });
-    });
+  function setLang(next) {
+    if (!LANGS.includes(next) || next === lang) return;
+    lang = next;
+    try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* private mode */ }
+
+    const revealed = new Set();
+    document.querySelectorAll('.reveal').forEach((el, i) => { if (el.classList.contains('visible')) revealed.add(i); });
+    const y = window.scrollY;
+
+    document.body.classList.remove('is-switching');
+    void document.body.offsetWidth; // restart the cross-fade
+    document.body.classList.add('is-switching');
+    renderPage(DATA);
+    bindDom(DATA, revealed);
+    window.scrollTo(0, y);
+    const sw = document.getElementById('langSwitch');
+    if (sw) sw.focus({ preventScroll: true });
+  }
+
+  function initialLang() {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) { /* ignore */ }
+    return 'en';
   }
 
   /* ---------- boot ---------- */
   fetch('data.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then((data) => { renderPage(data); initInteractions(data); document.body.classList.add('is-rendered'); })
+    .then((data) => {
+      DATA = data;
+      lang = initialLang();
+      renderPage(data);
+      initGlobal();
+      bindDom(data);
+      document.body.classList.add('is-rendered');
+    })
     .catch((err) => {
       console.error('Failed to load data.json', err);
       document.getElementById('app').innerHTML =
-        '<p style="padding:120px 24px;text-align:center;color:#9ca3af">Could not load content. If you opened this file directly, run a local server (e.g. <code>python -m http.server</code>).</p>';
+        '<p style="padding:120px 24px;text-align:center;color:#4b5745">Could not load content. If you opened this file directly, run a local server (e.g. <code>python -m http.server</code>).</p>';
     });
 })();

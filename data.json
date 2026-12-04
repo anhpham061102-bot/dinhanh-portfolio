@@ -1,5 +1,5 @@
 {
-  "_help": "EDIT THIS FILE ONLY. Text supports **bold** and \\n for a line break. Commit + push and the site redeploys itself.",
+  "_help": "EDIT THIS FILE ONLY. Text supports **bold** and \\n for a line break. Commit + push (or edit this file on github.com) and the site redeploys itself in ~1 minute.",
 
   "site": {
     "title": "Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions",

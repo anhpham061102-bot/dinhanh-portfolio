@@ -144,15 +144,15 @@
         "featured": true,
         "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
         "description": {
-          "en": "An 8-page A4 booklet built in **Canva** as an Upwork demo: AI-assisted imagery and a raw AI layout refined into a polished, print-ready file. Consistent margins and column grid, one heading and one body style, justified text without widows, **3 mm bleed with crop marks**, and a saddle-stitch imposition on two A3 sheets.",
-          "vi": "Booklet A4 8 trang thực hiện bằng **Canva** làm demo cho Upwork: hình ảnh hỗ trợ bởi AI và bố cục AI thô được tinh chỉnh thành file hoàn chỉnh, sẵn sàng in. Lề và lưới cột nhất quán, một kiểu tiêu đề và một kiểu nội dung, chữ căn đều không dòng mồ côi, **bleed 3 mm kèm crop marks**, cùng sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+          "en": "An 8-page A4 booklet designed in **Canva** as an Upwork sample project, built around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained, with one heading style and one body style, and justified text cleared of widows so each spread reads open and uninterrupted. Imagery is selected and edited to a soft, warm palette that matches the tone of the piece. The final print file includes **3 mm bleed with crop marks** and a saddle-stitch imposition on two A3 sheets.",
+          "vi": "Booklet A4 8 trang thiết kế trên **Canva**, là dự án mẫu cho Upwork, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Tôi xây dựng bố cục trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý hết dòng mồ côi để trang đọc thoáng, liền mạch. Hình ảnh được chọn và chỉnh sửa theo một bảng màu dịu, ấm cho đồng bộ với tinh thần ấn phẩm. File in hoàn chỉnh có **bleed 3 mm kèm crop marks**, cùng sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
         },
         "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
         "tags": [
           "Canva",
           { "en": "Editorial Layout", "vi": "Dàn trang" },
           { "en": "Print-Ready PDF", "vi": "PDF sẵn sàng in" },
-          { "en": "AI-Assisted Imagery", "vi": "Hình ảnh hỗ trợ bởi AI" },
+          { "en": "Image Editing", "vi": "Xử lý hình ảnh" },
           { "en": "Imposition", "vi": "Bình trang" }
         ],
         "image": {

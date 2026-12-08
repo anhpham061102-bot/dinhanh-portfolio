@@ -217,10 +217,8 @@
     },
     "email": "anhpham061102@gmail.com",
     "socials": [
-      { "name": "GitHub", "icon": "github", "href": "https://github.com/anhpham061102-bot" },
-      { "name": "LinkedIn", "icon": "linkedin", "href": "https://linkedin.com" },
-      { "name": "X (Twitter)", "icon": "x", "href": "https://x.com" },
-      { "name": "Figma", "icon": "figma", "href": "https://figma.com" }
+      { "name": "Upwork", "icon": "upwork", "href": "https://www.upwork.com/freelancers/~01dc6b1fa9e5b58dea" },
+      { "name": "Zalo: 0359906423", "icon": "zalo", "href": "https://zalo.me/0359906423" }
     ]
   }
 }

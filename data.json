@@ -166,20 +166,25 @@
         ]
       },
       {
-        "title": { "en": "Next-Gen AI Media Pipeline", "vi": "Quy trình Media AI thế hệ mới" },
+        "title": { "en": "Diyu: Guided Descent — AI-Automated Mythology Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu thần thoại tự động hóa bởi AI" },
         "description": {
-          "en": "End-to-end creative generation system fusing advanced AI video synthesis, dynamic visual assets, and rapid production workflows. Full case study and live showcase launching soon.",
-          "vi": "Hệ thống sáng tạo trọn gói kết hợp tổng hợp video AI, tài nguyên hình ảnh sinh động và quy trình sản xuất nhanh. Case study đầy đủ và bản trình diễn sẽ sớm ra mắt."
+          "en": "A mythology documentary on Diyu, the Chinese underworld, produced through a workflow where I automated the entire process end-to-end with AI: research and scripting, voice narration, visual generation and final video assembly were all handled by AI agents I orchestrated, with no manual editing. The clip below is a 2-minute preview of Part 1, covering the Ghost Gate of Fengdu, Ox-Head and Horse-Face, and the Mirror of Retribution.",
+          "vi": "Phim tư liệu thần thoại về Diyu, âm phủ Trung Hoa, được tôi tự động hóa toàn bộ quy trình bằng AI: nghiên cứu & viết script, lồng tiếng, tạo hình ảnh và dựng video hoàn chỉnh đều do các AI agent tôi điều phối thực hiện, không qua chỉnh sửa tay. Đoạn dưới đây là bản xem trước 2 phút của Phần 1, đi qua Cổng Ma Fengdu, Ngưu Đầu - Mã Diện, và Gương Nghiệp Báo."
         },
         "category": { "en": "AI Multimedia & Video", "vi": "Đa phương tiện AI & Video" },
         "tags": [
           "Generative AI",
-          { "en": "Video Production", "vi": "Sản xuất video" },
-          { "en": "Creative Workflow", "vi": "Quy trình sáng tạo" },
-          { "en": "Visual Storytelling", "vi": "Kể chuyện bằng hình ảnh" }
+          { "en": "AI Video Automation", "vi": "Tự động hóa video AI" },
+          { "en": "Voice Synthesis", "vi": "Tổng hợp giọng nói" },
+          { "en": "Mythology Documentary", "vi": "Phim tư liệu thần thoại" }
         ],
-        "comingSoon": true,
-        "link": { "label": { "en": "Request Early Access", "vi": "Đăng ký xem trước" }, "href": "#contact" },
+        "image": {
+          "src": "assets/projects/diyu-guided-descent/cover.jpg",
+          "alt": { "en": "Diyu: Guided Descent — mythology documentary cover", "vi": "Ảnh bìa phim Diyu: Guided Descent" }
+        },
+        "links": [
+          { "label": { "en": "Watch 2-min Preview", "vi": "Xem bản preview 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4" }
+        ],
         "theme": "rice",
         "icon": "star"
       },

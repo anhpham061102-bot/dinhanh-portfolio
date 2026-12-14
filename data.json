@@ -189,6 +189,26 @@
         "icon": "star"
       },
       {
+        "title": { "en": "Vifon TikTok Shop — End-to-End Short-Form Video", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
+        "description": {
+          "en": "A short-form promotional video produced end-to-end for **Vifon's official TikTok Shop**. I handled the entire production process myself — from scripting and filming to video editing — to deliver an engaging, conversion-focused vertical clip.",
+          "vi": "Video ngắn quảng bá được sản xuất trọn gói cho gian hàng **TikTok Shop chính thức của Vifon**. Toàn bộ quy trình từ lên kịch bản, quay dựng đến edit hoàn chỉnh đều do tôi trực tiếp thực hiện và được đăng tải lên TikTok Shop của Vifon."
+        },
+        "category": { "en": "Short-Form Video & TikTok Shop", "vi": "Video ngắn & TikTok Shop" },
+        "tags": [
+          "TikTok Shop",
+          { "en": "Scriptwriting", "vi": "Lên kịch bản" },
+          { "en": "Filming", "vi": "Quay dựng" },
+          { "en": "Video Editing", "vi": "Edit video" },
+          "CapCut"
+        ],
+        "links": [
+          { "label": { "en": "Watch Video", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4" }
+        ],
+        "theme": "amber",
+        "icon": "star"
+      },
+      {
         "title": { "en": "Interactive Digital Prototype", "vi": "Bản mẫu số tương tác" },
         "description": {
           "en": "Modern web experiences and dynamic digital prototypes crafted with Liquid Glass optics, rapid prototyping frameworks, and fluid micro-interactions. Public release coming soon.",

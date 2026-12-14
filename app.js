@@ -17,11 +17,11 @@
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Translatable value: either a plain string or { "en": "...", "vi": "..." }
   const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] != null ? v[lang] : v.en) : v);
-  // Safe mini-markup: **bold**, *italic*, \n -> <br/>
+  // Safe mini-markup: **bold**, *italic*, \n -> space + <br/> so screen readers & DOM text keep word boundaries
   const fmt = (s) => esc(t(s))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\n/g, '<br/>');
+    .replace(/\n/g, ' <br/>');
   const tx = (s) => esc(t(s));
   // Allow http(s), mailto, in-page anchors and same-site relative paths only
   const safeHref = (h) => {
@@ -39,7 +39,8 @@
     arrowPlain: (s = 14) => svg(s, s, '<path d="M7 17L17 7"/><path d="M7 7h10v10"/>'),
     phone: () => svg(16, 16, '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.5 2 2 0 0 1 3.62 1.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.3a16 16 0 0 0 6.29 6.29l1.17-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/>'),
     send: () => svg(16, 16, '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'),
-    mail: (s = 18, extra = '') => svg(s, s, '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>', extra),
+    mail: (s = 16, extra = '') => svg(s, s, '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>', extra),
+    play: (s = 14) => svg(s, s, '<polygon points="6 4 20 12 6 20 6 4"/>'),
     file: (s = 14) => svg(s, s, '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'),
     image: (s = 14) => svg(s, s, '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>'),
     star: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
@@ -141,6 +142,34 @@
               <span class="impact-value">${tx(p.value)}</span>
               <span class="impact-label">${fmt(p.label)}</span>
             </div>`).join('');
+
+    let sideCard = '';
+    if (Array.isArray(a.experience) && a.experience.length) {
+      const items = a.experience.map((item) => `
+            <li class="exp-item">
+              <div class="exp-head">
+                <span class="exp-role">${tx(item.role)}</span>
+                <span class="exp-period">${tx(item.period)}</span>
+              </div>
+              <div class="exp-org">${tx(item.org)}</div>
+              ${t(item.detail) ? `<p class="exp-detail">${fmt(item.detail)}</p>` : ''}
+            </li>`).join('');
+      sideCard = `
+        <div class="liquid-glass-card bento-experience reveal reveal-delay-2">
+          <div class="bento-title">${tx(a.experienceTitle || 'Experience')}</div>
+          <ol class="exp-list">${items}</ol>
+        </div>`;
+    } else if (a.quote) {
+      sideCard = `
+        <div class="liquid-glass-card bento-philosophy reveal reveal-delay-2">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            <p class="quote-text">${fmt(a.quote.text)}</p>
+            <footer><span class="quote-author">${tx(a.quote.author)}</span></footer>
+          </blockquote>
+        </div>`;
+    }
+
     return `
     <section id="about">
       <div class="reveal">
@@ -152,14 +181,7 @@
           <div class="bento-title">${tx(a.cardTitle)}</div>
           <p class="bio-text">${fmt(a.bio)}</p>
           <div class="impact-counters">${pillars}</div>
-        </div>
-        <div class="liquid-glass-card bento-philosophy reveal reveal-delay-2">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <blockquote>
-            <p class="quote-text">${fmt(a.quote.text)}</p>
-            <footer><span class="quote-author">${tx(a.quote.author)}</span></footer>
-          </blockquote>
-        </div>
+        </div>${sideCard}
       </div>
     </section>`;
   }
@@ -173,12 +195,12 @@
           <div class="skill-chips">${g.items.map((it) => `<span class="skill-chip">${tx(it)}</span>`).join('')}</div>
         </div>`).join('');
     return `
-    <section id="skills" style="padding-top: 0;">
+    <section id="skills">
       <div class="reveal">
         <span class="section-label">${tx(s.label)}</span>
         <h2 class="section-title">${fmt(s.title)}</h2>
       </div>
-      <div class="bento-grid" style="margin-top: 40px;">${groups}
+      <div class="bento-grid">${groups}
       </div>
     </section>`;
   }
@@ -248,7 +270,7 @@
       .map((s) => `
           <a href="${safeHref(s.href)}"${s.mail ? '' : ' target="_blank" rel="noopener noreferrer"'}
              class="social-btn" aria-label="${tx(s.name)}" role="listitem" title="${tx(s.name)}">
-            ${s.mail ? ICONS.mail() : (ICONS[s.icon] || '')}
+            ${s.mail ? ICONS.mail(18) : (ICONS[s.icon] || '')}
           </a>`).join('');
     return `
     <section id="contact">
@@ -264,7 +286,7 @@
           <span class="email-address">${esc(c.email)}</span>
           <span class="copy-btn" id="copyBtn">${ui('copy')}</span>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form" id="contactForm">
           <div class="form-group">
             <label for="name" class="form-label">${ui('formName')}</label>
             <input type="text" id="name" name="name" class="form-input" placeholder="${ui('formNamePh')}" autocomplete="name" required />
@@ -281,8 +303,9 @@
             <label for="message" class="form-label">${ui('formMessage')}</label>
             <textarea id="message" name="message" class="form-textarea" placeholder="${ui('formMessagePh')}" required></textarea>
           </div>
-          <div class="form-group full-width" style="margin-top:4px;">
+          <div class="form-group full-width form-actions">
             <button type="submit" class="btn-primary" style="width:fit-content;" id="submitBtn">${ui('formSend')} ${ICONS.send()}</button>
+            ${DATA.ui.formNote ? `<p class="form-note">${ui('formNote')}</p>` : ''}
           </div>
         </form>
         <div class="social-dock" role="list" aria-label="Social connections">
@@ -303,8 +326,8 @@
   <main>
     ${renderHero(d)}
     ${renderAbout(d)}
-    ${renderSkills(d)}
     ${renderProjects(d)}
+    ${renderSkills(d)}
     ${renderContact(d)}
   </main>
   <footer>
@@ -317,12 +340,13 @@
 
   /* ---------- interactions ---------- */
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let observers = [];
 
   // Once per page load: cursor glow + navbar scroll state
   function initGlobal() {
     const cursorGlow = document.getElementById('cursorGlow');
-    if (canHover && cursorGlow) {
+    if (canHover && cursorGlow && !reducedMotionQuery.matches) {
       let mouseX = -999, mouseY = -999, currentX = -999, currentY = -999;
       document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
       (function animateCursor() {
@@ -345,7 +369,7 @@
     observers.forEach((o) => o.disconnect());
     observers = [];
 
-    if (canHover) {
+    if (canHover && !reducedMotionQuery.matches) {
       document.querySelectorAll('.liquid-glass-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const r = card.getBoundingClientRect();
@@ -364,33 +388,17 @@
           chip.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height * 100) + '%');
         });
       });
-
-      // Project card 3D tilt
-      document.querySelectorAll('.project-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-          const k = card.classList.contains('is-featured') ? 2 : 4;
-          card.style.transform = `translateY(-5px) rotateX(${-dy * k}deg) rotateY(${dx * k}deg) scale(1.008)`;
-          card.style.transition = 'transform 0.1s linear, background 0.5s, box-shadow 0.5s';
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-          card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s, box-shadow 0.5s';
-        });
-      });
     }
 
     // Scroll reveal (elements already revealed before a language swap stay visible)
     const revealEls = document.querySelectorAll('.reveal');
     if (revealedIdx) revealEls.forEach((el, i) => { if (revealedIdx.has(i)) el.classList.add('visible'); });
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && !reducedMotionQuery.matches) {
       const ro = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting) { en.target.classList.add('visible'); ro.unobserve(en.target); }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.02, rootMargin: '0px 0px 48px 0px' });
       revealEls.forEach((el) => { if (!el.classList.contains('visible')) ro.observe(el); });
       observers.push(ro);
     } else {
@@ -444,22 +452,27 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(); }
     });
 
-    // Contact form (simulated — no backend yet)
+    // Contact form — opens user's default mail client pre-filled so inquiries are never discarded
     const form = document.getElementById('contactForm');
     const btn = document.getElementById('submitBtn');
     const btnHTML = btn.innerHTML;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      btn.disabled = true;
-      btn.style.opacity = '0.6';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const subjVal = document.getElementById('subject').value.trim() || ('Portfolio Inquiry — ' + nameVal);
+      const msgVal = document.getElementById('message').value.trim();
+      const bodyText = `Name: ${nameVal}\nEmail: ${emailVal}\n\n${msgVal}`;
+      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subjVal)}&body=${encodeURIComponent(bodyText)}`;
+
       btn.textContent = t(d.ui.formSending);
+      window.location.href = href;
       setTimeout(() => {
-        btn.style.opacity = '1';
         btn.style.background = 'linear-gradient(135deg, #22a05a 0%, #3f7d20 100%)';
         btn.textContent = t(d.ui.formSent);
-        form.reset();
-        setTimeout(() => { btn.disabled = false; btn.style.background = ''; btn.innerHTML = btnHTML; }, 3000);
-      }, 1400);
+        setTimeout(() => { btn.style.background = ''; btn.innerHTML = btnHTML; }, 3200);
+      }, 450);
     });
 
     // Active nav link

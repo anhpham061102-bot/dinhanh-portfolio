@@ -3,19 +3,21 @@
 
   "site": {
     "title": {
-      "en": "Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions",
-      "vi": "Phạm Đình Anh — Chuyên gia Quy trình AI & Giải pháp Đa phương tiện"
+      "en": "Pham Dinh Anh — AI Workflow Specialist & Creative Producer",
+      "vi": "Phạm Đình Anh — Chuyên gia Quy trình AI & Sản xuất Sáng tạo"
     },
     "description": {
-      "en": "Portfolio of Pham Dinh Anh — AI Workflow Specialist & Multimedia Solutions.",
-      "vi": "Portfolio của Phạm Đình Anh — Chuyên gia Quy trình AI & Giải pháp Đa phương tiện."
+      "en": "Portfolio of Pham Dinh Anh — AI content pipelines, end-to-end video production, and print & digital design.",
+      "vi": "Portfolio của Phạm Đình Anh — Tự động hóa quy trình nội dung AI, sản xuất video trọn gói và thiết kế ấn phẩm."
     },
     "logo": { "mark": "pa", "name": { "en": "Pham Dinh Anh", "vi": "Phạm Đình Anh" } },
     "footer": [
-      { "en": "Designed with precision & modern AI craftsmanship.", "vi": "Thiết kế tỉ mỉ cùng tay nghề AI hiện đại." },
-      { "en": "Powered by Liquid Glass Architecture & Apple Human Interface Philosophy.", "vi": "Vận hành trên kiến trúc Liquid Glass & triết lý Apple Human Interface." }
+      {
+        "en": "Pham Dinh Anh — AI Workflows, Video Production & Editorial Design · Phu Tho, Vietnam",
+        "vi": "Phạm Đình Anh — Quy trình AI, Sản xuất Video & Thiết kế Ấn phẩm · Phú Thọ, Việt Nam"
+      }
     ],
-    "copyright": { "en": "© 2026 Pham Dinh Anh · All rights reserved.", "vi": "© 2026 Phạm Đình Anh · Bảo lưu mọi quyền." }
+    "copyright": { "en": "© 2026 Pham Dinh Anh.", "vi": "© 2026 Phạm Đình Anh." }
   },
 
   "ui": {
@@ -24,22 +26,26 @@
     "langSwitch": { "en": "Switch language (English / Vietnamese)", "vi": "Chuyển ngôn ngữ (Tiếng Anh / Tiếng Việt)" },
     "scroll": { "en": "Scroll", "vi": "Cuộn" },
     "comingSoon": { "en": "Coming Soon", "vi": "Sắp ra mắt" },
-    "featuredComingSoon": { "en": "Featured Project — Coming Soon", "vi": "Dự án nổi bật — Sắp ra mắt" },
+    "featuredComingSoon": { "en": "In Progress", "vi": "Đang hoàn thiện" },
     "copy": { "en": "Copy", "vi": "Sao chép" },
-    "copied": { "en": "Copied! ✓", "vi": "Đã chép! ✓" },
+    "copied": { "en": "Copied ✓", "vi": "Đã chép ✓" },
     "copyHint": { "en": "Click to copy email address", "vi": "Nhấn để sao chép địa chỉ email" },
     "sendEmail": { "en": "Send Email", "vi": "Gửi email" },
-    "connect": { "en": "Connect", "vi": "Kết nối" },
+    "connect": { "en": "Direct Channels", "vi": "Kênh liên hệ" },
     "formName": { "en": "Full Name", "vi": "Họ và tên" },
-    "formNamePh": { "en": "Your Name", "vi": "Tên của bạn" },
+    "formNamePh": { "en": "Your name", "vi": "Tên của bạn" },
     "formEmail": { "en": "Email Address", "vi": "Địa chỉ email" },
-    "formSubject": { "en": "Subject", "vi": "Chủ đề" },
-    "formSubjectPh": { "en": "AI Workflow / Multimedia Project / General Inquiry", "vi": "Quy trình AI / Dự án đa phương tiện / Câu hỏi chung" },
-    "formMessage": { "en": "Message", "vi": "Lời nhắn" },
-    "formMessagePh": { "en": "Tell me about your project, timeline, and goals…", "vi": "Hãy chia sẻ về dự án, thời gian và mục tiêu của bạn…" },
-    "formSend": { "en": "Send Message", "vi": "Gửi lời nhắn" },
-    "formSending": { "en": "Sending…", "vi": "Đang gửi…" },
-    "formSent": { "en": "Message Sent! ✓", "vi": "Đã gửi! ✓" }
+    "formSubject": { "en": "Project / Topic", "vi": "Dự án / Chủ đề" },
+    "formSubjectPh": { "en": "AI Video Pipeline / TikTok Video / Editorial Design", "vi": "Pipeline Video AI / Video TikTok Shop / Thiết kế ấn phẩm" },
+    "formMessage": { "en": "Project Brief", "vi": "Mô tả nhu cầu" },
+    "formMessagePh": { "en": "Share what you're building, deliverables needed, and your timeline…", "vi": "Chia sẻ ngắn gọn về dự án, hạng mục cần làm và tiến độ mong muốn…" },
+    "formSend": { "en": "Send via Email", "vi": "Gửi qua Email" },
+    "formSending": { "en": "Opening Email App…", "vi": "Đang mở ứng dụng Email…" },
+    "formSent": { "en": "Email Draft Opened ✓", "vi": "Đã mở thư nháp ✓" },
+    "formNote": {
+      "en": "Opens your default mail app pre-filled, or copy the email address above.",
+      "vi": "Mở sẵn nội dung trong ứng dụng email của bạn, hoặc sao chép nhanh địa chỉ email ở trên."
+    }
   },
 
   "nav": {
@@ -49,157 +55,156 @@
       { "label": { "en": "Skills", "vi": "Kỹ năng" }, "href": "#skills" },
       { "label": { "en": "Contact", "vi": "Liên hệ" }, "href": "#contact" }
     ],
-    "cta": { "label": { "en": "Let's Connect ↗", "vi": "Kết nối ngay ↗" }, "href": "#contact" }
+    "cta": { "label": { "en": "Hire / Connect ↗", "vi": "Liên hệ hợp tác ↗" }, "href": "#contact" }
   },
 
   "profile": {
     "name": { "en": "Pham Dinh Anh", "vi": "Phạm Đình Anh" },
     "greeting": { "en": "Hi, I'm", "vi": "Xin chào, tôi là" },
     "title": { "en": "AI Workflow Specialist", "vi": "Chuyên gia Quy trình AI" },
-    "titleSuffix": { "en": "& Multimedia Solutions", "vi": "& Giải pháp Đa phương tiện" },
-    "status": { "en": "Available for new projects & AI solutions", "vi": "Sẵn sàng nhận dự án mới & giải pháp AI" },
+    "titleSuffix": { "en": "& Creative Producer", "vi": "& Sản xuất Sáng tạo" },
+    "status": { "en": "Available for freelance & remote collaborations", "vi": "Sẵn sàng nhận dự án freelance & hợp tác từ xa" },
     "bio": {
-      "en": "Bridging creative design and advanced Generative AI workflows to deliver fast, high-impact digital media—from visuals and video to rapid web prototypes.",
-      "vi": "Kết nối thiết kế sáng tạo với quy trình Generative AI tiên tiến để tạo ra sản phẩm số nhanh và hiệu quả — từ hình ảnh, video đến các bản mẫu web."
+      "en": "I build automated AI video & content pipelines, shoot and edit conversion-focused short-form video, and lay out print-ready editorial pieces — taking projects from raw brief to finished asset.",
+      "vi": "Tôi xây dựng pipeline sản xuất video & nội dung tự động bằng AI, trực tiếp quay dựng video ngắn tối ưu chuyển đổi và dàn trang ấn phẩm chuẩn in — triển khai trọn gói từ đề bài đến thành phẩm."
     },
     "cta": [
-      { "label": { "en": "Explore Work", "vi": "Xem dự án" }, "href": "#projects", "style": "primary", "icon": "arrow" },
-      { "label": { "en": "Contact Me", "vi": "Liên hệ tôi" }, "href": "#contact", "style": "ghost", "icon": "phone" }
+      { "label": { "en": "Selected Work", "vi": "Xem dự án" }, "href": "#projects", "style": "primary", "icon": "arrow" },
+      { "label": { "en": "Get in Touch", "vi": "Liên hệ" }, "href": "#contact", "style": "ghost", "icon": "mail" }
     ],
     "metrics": [
-      { "value": "10x", "label": { "en": "Workflow Velocity", "vi": "Tốc độ quy trình" } },
-      { "value": "100%", "label": { "en": "Visual Precision", "vi": "Chuẩn xác hình ảnh" } },
-      { "value": { "en": "End-to-End", "vi": "Trọn gói" }, "label": { "en": "Visual · Video · Web", "vi": "Hình ảnh · Video · Web" } },
-      { "value": "24/7", "label": { "en": "Global Collaboration", "vi": "Hợp tác toàn cầu" } }
+      { "value": "130%", "label": { "en": "Peak Lead KPI Hit", "vi": "Đạt KPI Data Cao điểm" } },
+      { "value": "45K+", "label": { "en": "Community Managed", "vi": "Thành viên Cộng đồng" } },
+      { "value": "14 min", "label": { "en": "Zero-Edit AI Documentary", "vi": "Video AI Tự động 100%" } },
+      { "value": { "en": "End-to-End", "vi": "Trọn gói" }, "label": { "en": "AI · Video · Print · Web", "vi": "AI · Video · Ấn phẩm · Web" } }
     ]
   },
 
   "about": {
     "label": { "en": "About", "vi": "Giới thiệu" },
     "title": {
-      "en": "Converging Artificial Intelligence\nwith Multimedia Craftsmanship.",
-      "vi": "Kết hợp Trí tuệ Nhân tạo\nvới tay nghề Đa phương tiện."
+      "en": "Systems thinking meets\nhands-on media production.",
+      "vi": "Tư duy hệ thống kết hợp\nsản xuất truyền thông thực chiến."
     },
-    "cardTitle": { "en": "Background & Focus", "vi": "Nền tảng & Định hướng" },
+    "cardTitle": { "en": "Background & Approach", "vi": "Nền tảng & Cách làm việc" },
     "bio": {
-      "en": "I am **Pham Dinh Anh**, specializing in architecting **Generative AI workflows** and designing high-impact multimedia digital solutions.\n\nRather than spending weeks across traditional production cycles, I engineer advanced AI models directly into the creative pipeline: from strategic ideation, hyper-detailed visual generation, and dynamic video production to rapid web prototyping. Every deliverable is refined with high-grade precision, aesthetic elegance, and measurable efficiency.",
-      "vi": "Tôi là **Phạm Đình Anh**, chuyên xây dựng **quy trình Generative AI** và thiết kế các giải pháp số đa phương tiện có sức ảnh hưởng cao.\n\nThay vì mất hàng tuần cho chu trình sản xuất truyền thống, tôi đưa các mô hình AI tiên tiến trực tiếp vào quy trình sáng tạo: từ lên ý tưởng chiến lược, tạo hình ảnh chi tiết, sản xuất video sinh động đến dựng bản mẫu web nhanh. Mỗi sản phẩm đều được hoàn thiện với độ chính xác cao, thẩm mỹ tinh tế và hiệu quả đo lường được."
+      "en": "Trained in **Information Management** at VNU Hanoi, I approach creative work as both a designer and a workflow builder. Over the past three years, I have operated **multi-channel YouTube systems**, grown a **45,000-member student community**, and delivered marketing campaigns that hit **130% of lead targets**.\n\nWhether I am orchestrating Claude and TTS models to assemble a long-form documentary without manual timeline cuts, filming a 9:16 TikTok Shop spot, or preparing an A4 booklet with proper bleed and imposition, I care about structure, clean execution, and deliverables that actually ship.",
+      "vi": "Xuất phát từ chuyên ngành **Quản lý thông tin** (ĐHQG Hà Nội), tôi tiếp cận công việc sáng tạo bằng cả con mắt thiết kế lẫn tư duy tối ưu quy trình. Trong hơn 3 năm qua, tôi từng vận hành **hệ thống đa kênh YouTube**, quản trị cộng đồng **45.000 thành viên** và triển khai chiến dịch seeding đạt **130% KPI khách hàng tiềm năng**.\n\nDù là điều phối Claude cùng các mô hình tạo ảnh/giọng nói để dựng phim tư liệu tự động không cần cắt ghép tay, tự quay dựng video 9:16 cho TikTok Shop hay bình trang một cuốn booklet A4 chuẩn in, tôi luôn ưu tiên cấu trúc rõ ràng, thẩm mỹ gọn gàng và tính ứng dụng thực tế."
     },
     "pillars": [
-      { "value": "AI-First", "label": { "en": "Automated workflows and\nrapid creative acceleration.", "vi": "Quy trình tự động và\ntăng tốc sáng tạo." } },
-      { "value": { "en": "High-End Visuals", "vi": "Hình ảnh cao cấp" }, "label": { "en": "Uncompromising aesthetic quality\nand design standards.", "vi": "Chất lượng thẩm mỹ và\nchuẩn mực thiết kế cao." } },
-      { "value": { "en": "Rapid Delivery", "vi": "Bàn giao nhanh" }, "label": { "en": "Significantly compressed\nproduction cycles.", "vi": "Rút ngắn đáng kể\nchu kỳ sản xuất." } }
+      {
+        "value": { "en": "AI Pipelines", "vi": "Pipeline AI" },
+        "label": { "en": "Script, voice, visuals & QA\norchestrated end-to-end.", "vi": "Tự động hóa từ kịch bản,\ngiọng đọc đến dựng video." }
+      },
+      {
+        "value": { "en": "Multi-Channel", "vi": "Đa nền tảng" },
+        "label": { "en": "YouTube SEO, Content ID QA\n& TikTok Shop video.", "vi": "SEO YouTube, kiểm soát bản quyền\n& video TikTok Shop." }
+      },
+      {
+        "value": { "en": "Print & Web", "vi": "Ấn phẩm & Web" },
+        "label": { "en": "Grid-based editorial layout\n& AI-assisted front-end.", "vi": "Dàn trang lưới chuẩn in\n& dựng giao diện web nhanh." }
+      }
     ],
-    "quote": {
-      "text": {
-        "en": "AI does not replace human ingenuity—it amplifies creative vision, transforming complex concepts into reality at unprecedented speed.",
-        "vi": "AI không thay thế sự sáng tạo của con người — nó khuếch đại tầm nhìn, biến những ý tưởng phức tạp thành hiện thực với tốc độ chưa từng có."
-      },
-      "author": { "en": "— Pham Dinh Anh · AI & Multimedia", "vi": "— Phạm Đình Anh · AI & Đa phương tiện" }
-    }
-  },
-
-  "skills": {
-    "label": { "en": "Capabilities", "vi": "Năng lực" },
-    "title": { "en": "Specialized Stack &\nExecution Toolkit.", "vi": "Công cụ chuyên môn &\nBộ kỹ năng thực thi." },
-    "groups": [
+    "experienceTitle": { "en": "Experience & Education", "vi": "Kinh nghiệm & Học vấn" },
+    "experience": [
       {
-        "title": { "en": "GENERATIVE AI & CONTENT AUTOMATION", "vi": "GENERATIVE AI & TỰ ĐỘNG HÓA NỘI DUNG" },
-        "items": [
-          "Prompt Engineering",
-          { "en": "AI Workflow Automation", "vi": "Tự động hóa quy trình AI" },
-          { "en": "AI Agents & Execution", "vi": "AI Agent & thực thi tác vụ" },
-          { "en": "Generative AI Tools", "vi": "Công cụ Generative AI" },
-          { "en": "AI Content Writing & SEO", "vi": "Viết nội dung AI & SEO" },
-          { "en": "Audio & Voice Synthesis (ElevenLabs)", "vi": "Tổng hợp âm thanh & giọng nói (ElevenLabs)" },
-          { "en": "AI Image Generation", "vi": "Tạo ảnh bằng AI" },
-          { "en": "Content Repurposing", "vi": "Tái sử dụng nội dung" },
-          { "en": "Multi-platform Social Media", "vi": "Mạng xã hội đa nền tảng" },
-          { "en": "Information Management", "vi": "Quản lý thông tin" }
-        ]
+        "period": "2026",
+        "role": { "en": "YouTube Multi-Channel Operations", "vi": "Vận hành Hệ thống Kênh YouTube" },
+        "org": "MTC Media",
+        "detail": {
+          "en": "Scaled batch video production with AI workflows, YouTube Studio SEO, and Content ID / copyright QA.",
+          "vi": "Chuẩn hóa sản xuất video hàng loạt bằng AI, tối ưu SEO YouTube Studio và kiểm soát bản quyền Content ID."
+        }
       },
       {
-        "title": { "en": "DIGITAL PRODUCTION & VIBE CODING", "vi": "SẢN XUẤT SỐ & VIBE CODING" },
-        "items": [
-          { "en": "Canva Visual Design", "vi": "Thiết kế hình ảnh Canva" },
-          { "en": "CapCut Video Editing", "vi": "Dựng video CapCut" },
-          { "en": "Short-form Video Creation", "vi": "Sản xuất video ngắn" },
-          { "en": "Vibe Coding / Rapid Prototyping", "vi": "Vibe Coding / Dựng mẫu nhanh" },
-          { "en": "WordPress & CMS Management", "vi": "Quản trị WordPress & CMS" },
-          { "en": "HTML / CSS Customization", "vi": "Tùy biến HTML / CSS" },
-          { "en": "Presentation Design", "vi": "Thiết kế bài thuyết trình" },
-          { "en": "Microsoft Office & Workspace", "vi": "Microsoft Office & Workspace" },
-          { "en": "Data & Information Processing", "vi": "Xử lý dữ liệu & thông tin" },
-          { "en": "Landing Page Layouts", "vi": "Bố cục Landing Page" }
-        ]
+        "period": "2024 – 2025",
+        "role": { "en": "Content & Seeding Marketing", "vi": "Content Seeding Marketing" },
+        "org": { "en": "Dr Thang Le Aesthetics", "vi": "Thẩm mỹ Dr Thắng Lê" },
+        "detail": {
+          "en": "Reached 130% of peak monthly lead KPI through insight-driven social content and community seeding.",
+          "vi": "Đạt 130% KPI data khách hàng tiềm năng tháng cao điểm nhờ nội dung seeding dựa trên phân tích tâm lý."
+        }
+      },
+      {
+        "period": "2024",
+        "role": { "en": "Branding & Community Marketing", "vi": "Branding Marketing" },
+        "org": "10 Education",
+        "detail": {
+          "en": "Managed a 45,000-member student group (+6,000 new members in a single month) and designed brand visuals.",
+          "vi": "Quản trị cộng đồng 45.000 thành viên (+6.000 thành viên/tháng) và thiết kế ấn phẩm truyền thông."
+        }
+      },
+      {
+        "period": "2020 – 2024",
+        "role": { "en": "B.A. in Information Management (GPA 3.23)", "vi": "Cử nhân Quản lý thông tin (GPA 3.23)" },
+        "org": { "en": "VNU University of Social Sciences & Humanities", "vi": "ĐH KHXH&NV — ĐHQG Hà Nội" },
+        "detail": ""
       }
     ]
   },
 
   "projects": {
-    "label": { "en": "Featured Work", "vi": "Dự án tiêu biểu" },
-    "title": { "en": "Selected Works &\nDigital Explorations.", "vi": "Tác phẩm chọn lọc &\nKhám phá số." },
+    "label": { "en": "Selected Work", "vi": "Dự án thực tế" },
+    "title": { "en": "Case Studies &\nProduction Samples.", "vi": "Dự án tiêu biểu &\nSản phẩm thực chiến." },
     "items": [
       {
         "featured": true,
         "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
         "description": {
-          "en": "An 8-page A4 booklet designed in **Canva** as an Upwork sample project, built around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained, with one heading style and one body style, and justified text cleared of widows so each spread reads open and uninterrupted. Imagery is selected and edited to a soft, warm palette that matches the tone of the piece. The final print file includes **3 mm bleed with crop marks** and a saddle-stitch imposition on two A3 sheets.",
-          "vi": "Booklet A4 8 trang thiết kế trên **Canva**, là dự án mẫu cho Upwork, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Tôi xây dựng bố cục trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý hết dòng mồ côi để trang đọc thoáng, liền mạch. Hình ảnh được chọn và chỉnh sửa theo một bảng màu dịu, ấm cho đồng bộ với tinh thần ấn phẩm. File in hoàn chỉnh có **bleed 3 mm kèm crop marks**, cùng sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+          "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.",
+          "vi": "Booklet A4 8 trang thiết kế trên **Canva**, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Bố cục đặt trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý sạch dòng mồ côi để trang đôi thoáng và liền mạch. Hình ảnh được chỉnh theo bảng màu dịu ấm đồng bộ, xuất file hoàn chỉnh có **bleed 3 mm kèm crop marks** và sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
         },
         "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
         "tags": [
           "Canva",
-          { "en": "Editorial Layout", "vi": "Dàn trang" },
-          { "en": "Print-Ready PDF", "vi": "PDF sẵn sàng in" },
-          { "en": "Image Editing", "vi": "Xử lý hình ảnh" },
-          { "en": "Imposition", "vi": "Bình trang" }
+          { "en": "Editorial Grid", "vi": "Dàn trang lưới" },
+          { "en": "3mm Bleed & Crop Marks", "vi": "Bleed 3mm & Crop Marks" },
+          { "en": "A3 Imposition", "vi": "Bình trang A3" }
         ],
         "image": {
           "src": "assets/projects/calm-workspace/cover.jpg",
           "alt": { "en": "Front and back cover of The Calm Workspace booklet", "vi": "Bìa trước và bìa sau của booklet The Calm Workspace" }
         },
         "links": [
-          { "label": { "en": "View PDF", "vi": "Xem PDF" }, "href": "assets/projects/calm-workspace/The-Calm-Workspace_DIGITAL.pdf", "icon": "file" },
+          { "label": { "en": "Read Digital PDF", "vi": "Xem file PDF" }, "href": "assets/projects/calm-workspace/The-Calm-Workspace_DIGITAL.pdf", "icon": "file" },
           { "label": { "en": "Page Spreads", "vi": "Các trang đôi" }, "href": "assets/projects/calm-workspace/spreads.jpg", "icon": "image" },
           { "label": { "en": "Print Imposition", "vi": "Sơ đồ bình trang" }, "href": "assets/projects/calm-workspace/imposition.jpg", "icon": "image" }
         ]
       },
       {
-        "title": { "en": "Diyu: Guided Descent — AI-Automated Mythology Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu thần thoại tự động hóa bởi AI" },
+        "title": { "en": "Diyu: Guided Descent — Zero-Edit AI Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu tự động hóa 100% bằng AI" },
         "description": {
-          "en": "A mythology documentary on Diyu, the Chinese underworld, produced through a workflow where I automated the entire process end-to-end with AI: research and scripting, voice narration, visual generation and final video assembly were all handled by AI agents I orchestrated, with no manual editing. The clip below is a 2-minute preview of Part 1, covering the Ghost Gate of Fengdu, Ox-Head and Horse-Face, and the Mirror of Retribution.",
-          "vi": "Phim tư liệu thần thoại về Diyu, âm phủ Trung Hoa, được tôi tự động hóa toàn bộ quy trình bằng AI: nghiên cứu & viết script, lồng tiếng, tạo hình ảnh và dựng video hoàn chỉnh đều do các AI agent tôi điều phối thực hiện, không qua chỉnh sửa tay. Đoạn dưới đây là bản xem trước 2 phút của Phần 1, đi qua Cổng Ma Fengdu, Ngưu Đầu - Mã Diện, và Gương Nghiệp Báo."
+          "en": "A long-form mythology documentary on Diyu (the Chinese underworld) built through a fully automated AI pipeline I architected. Research, episodic scripting, voice narration, scene generation, and final video assembly were all executed by orchestrated AI agents **with zero manual timeline editing**. Below is a 2-minute excerpt from Part 1 covering the Ghost Gate of Fengdu, Ox-Head & Horse-Face, and the Mirror of Retribution.",
+          "vi": "Phim tư liệu thần thoại dài về Diyu (âm phủ Trung Hoa), sản xuất qua pipeline AI tự động hoàn toàn do tôi thiết kế và điều phối: từ nghiên cứu tư liệu, viết kịch bản, lồng tiếng, tạo minh họa phân cảnh đến ghép render thành phẩm **không cần cắt dựng thủ công**. Bên dưới là trích đoạn 2 phút của Phần 1 đi qua Quỷ Môn Quan Phong Đô, Ngưu Đầu – Mã Diện và Nghiệt Kính Đài."
         },
-        "category": { "en": "AI Multimedia & Video", "vi": "Đa phương tiện AI & Video" },
+        "category": { "en": "AI Video Pipeline", "vi": "Pipeline Video AI" },
         "tags": [
-          "Generative AI",
-          { "en": "AI Video Automation", "vi": "Tự động hóa video AI" },
-          { "en": "Voice Synthesis", "vi": "Tổng hợp giọng nói" },
-          { "en": "Mythology Documentary", "vi": "Phim tư liệu thần thoại" }
+          "Claude Agents",
+          { "en": "Automated Video Pipeline", "vi": "Tự động hóa video" },
+          "Voice Synthesis",
+          { "en": "Long-Form YouTube", "vi": "YouTube dạng dài" }
         ],
         "image": {
           "src": "assets/projects/diyu-guided-descent/cover.jpg",
-          "alt": { "en": "Diyu: Guided Descent — mythology documentary cover", "vi": "Ảnh bìa phim Diyu: Guided Descent" }
+          "alt": { "en": "Diyu: Guided Descent — mythology documentary cover", "vi": "Ảnh bìa phim tư liệu Diyu: Guided Descent" }
         },
         "links": [
-          { "label": { "en": "Watch 2-min Preview", "vi": "Xem bản preview 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4" }
+          { "label": { "en": "Watch 2-min Excerpt", "vi": "Xem trích đoạn 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4", "icon": "play" }
         ],
         "theme": "rice",
         "icon": "star"
       },
       {
-        "title": { "en": "Vifon TikTok Shop — End-to-End Short-Form Video", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
+        "title": { "en": "Vifon TikTok Shop — 3-Minute Recipe Spot", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
         "description": {
-          "en": "A short-form promotional video produced end-to-end for **Vifon's official TikTok Shop**. I handled the entire production process myself — from scripting and filming to video editing — to deliver an engaging, conversion-focused vertical clip.",
-          "vi": "Video ngắn quảng bá được sản xuất trọn gói cho gian hàng **TikTok Shop chính thức của Vifon**. Toàn bộ quy trình từ lên kịch bản, quay dựng đến edit hoàn chỉnh đều do tôi trực tiếp thực hiện và được đăng tải lên TikTok Shop của Vifon."
+          "en": "A vertical 9:16 commercial spot produced end-to-end for **Vifon's official TikTok Shop** (*Stewed Beef Noodles*). I wrote the conversion hook, filmed the cooking sequence, and edited pacing, captions, and sound design in **CapCut** to drive product clicks within the first three seconds.",
+          "vi": "Video dọc 9:16 sản xuất trọn gói cho gian hàng **TikTok Shop chính thức của Vifon** (*Mì Bò Xốt Vang*). Tôi trực tiếp viết kịch bản mở đầu giữ chân (hook), tự quay các cảnh chế biến và dựng nhịp cắt, phụ đề, âm thanh trên **CapCut** nhằm tối ưu tỷ lệ bấm vào giỏ hàng."
         },
         "category": { "en": "Short-Form Video & TikTok Shop", "vi": "Video ngắn & TikTok Shop" },
         "tags": [
-          "TikTok Shop",
-          { "en": "Scriptwriting", "vi": "Lên kịch bản" },
-          { "en": "Filming", "vi": "Quay dựng" },
-          { "en": "Video Editing", "vi": "Edit video" },
+          "TikTok Shop (9:16)",
+          { "en": "Hook & Scriptwriting", "vi": "Kịch bản & Hook" },
+          { "en": "Filming", "vi": "Tự quay" },
           "CapCut"
         ],
         "image": {
@@ -207,42 +212,57 @@
           "alt": { "en": "Vifon TikTok Shop — Mì Bò Xốt Vang Vifon video thumbnail", "vi": "Ảnh bìa video Mì Bò Xốt Vang Vifon trên TikTok Shop" }
         },
         "links": [
-          { "label": { "en": "Watch Video", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4" }
+          { "label": { "en": "Watch Commercial", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4", "icon": "play" }
         ],
-        "theme": "amber",
+        "theme": "rice",
         "icon": "star"
+      }
+    ]
+  },
+
+  "skills": {
+    "label": { "en": "Toolkit", "vi": "Bộ công cụ" },
+    "title": { "en": "Core Tools &\nProduction Stack.", "vi": "Công cụ cốt lõi &\nKỹ năng thực chiến." },
+    "groups": [
+      {
+        "title": { "en": "AI WORKFLOWS & CHANNEL GROWTH", "vi": "QUY TRÌNH AI & PHÁT TRIỂN KÊNH" },
+        "items": [
+          "Claude · ChatGPT · Gemini",
+          "Prompt Engineering",
+          { "en": "AI Video Pipelines", "vi": "Pipeline video AI" },
+          "Midjourney & Stable Diffusion",
+          "ElevenLabs TTS",
+          "YouTube Studio & SEO",
+          { "en": "Content ID & Copyright QA", "vi": "Kiểm soát Content ID & bản quyền" },
+          { "en": "Semantic SEO & Seeding", "vi": "SEO ngữ nghĩa & Seeding" }
+        ]
       },
       {
-        "title": { "en": "Interactive Digital Prototype", "vi": "Bản mẫu số tương tác" },
-        "description": {
-          "en": "Modern web experiences and dynamic digital prototypes crafted with Liquid Glass optics, rapid prototyping frameworks, and fluid micro-interactions. Public release coming soon.",
-          "vi": "Trải nghiệm web hiện đại và bản mẫu số sinh động với hiệu ứng kính, framework dựng mẫu nhanh và các tương tác vi mô mượt mà. Sắp ra mắt công khai."
-        },
-        "category": { "en": "Rapid Web & Solutions", "vi": "Web nhanh & Giải pháp" },
-        "tags": [
-          { "en": "Web Prototyping", "vi": "Dựng mẫu web" },
-          "Modern UI/UX",
-          "Liquid Glass",
-          { "en": "Interactive Tech", "vi": "Công nghệ tương tác" }
-        ],
-        "comingSoon": true,
-        "link": { "label": { "en": "Request Early Access", "vi": "Đăng ký xem trước" }, "href": "#contact" },
-        "theme": "sage",
-        "icon": "monitor"
+        "title": { "en": "MEDIA PRODUCTION & WEB", "vi": "SẢN XUẤT MEDIA & WEB" },
+        "items": [
+          "CapCut & Premiere Pro",
+          "TikTok Shop Video (9:16)",
+          "Canva & Photoshop",
+          { "en": "Editorial & Print Layout", "vi": "Dàn trang & chuẩn file in" },
+          { "en": "Thumbnail & Brand Design", "vi": "Thiết kế Thumbnail & ấn phẩm" },
+          { "en": "Vibe Coding (HTML / CSS / JS)", "vi": "Vibe Coding (HTML / CSS / JS)" },
+          "WordPress & CMS",
+          { "en": "Landing Page Prototyping", "vi": "Dựng nhanh Landing Page" }
+        ]
       }
     ]
   },
 
   "contact": {
     "label": { "en": "Contact", "vi": "Liên hệ" },
-    "title": { "en": "Get in Touch", "vi": "Kết nối với tôi" },
+    "title": { "en": "Let's Work Together.", "vi": "Hợp tác cùng tôi." },
     "headline": {
-      "en": "Have an ambitious project?\n*Let's build something extraordinary together.*",
-      "vi": "Bạn có một dự án đầy tham vọng?\n*Hãy cùng nhau tạo nên điều khác biệt.*"
+      "en": "Need an AI content pipeline, video spot, or clean layout?\n*Tell me what you're shipping.*",
+      "vi": "Cần xây dựng pipeline AI, quay dựng video hay thiết kế ấn phẩm?\n*Hãy chia sẻ đề bài của bạn.*"
     },
     "description": {
-      "en": "I am always open to exploring Generative AI integrations, high-impact multimedia productions, and rapid digital prototyping projects. Send a message, and I will get back to you promptly.",
-      "vi": "Tôi luôn sẵn sàng cho các dự án tích hợp Generative AI, sản xuất đa phương tiện và dựng bản mẫu số nhanh. Hãy gửi lời nhắn, tôi sẽ phản hồi sớm nhất."
+      "en": "Available for remote freelance projects, YouTube/TikTok content production, and AI workflow consulting. Reach out directly via email, Upwork, or Zalo — I typically reply within 24 hours.",
+      "vi": "Nhận dự án freelance từ xa, sản xuất nội dung YouTube/TikTok và tư vấn tự động hóa quy trình AI. Liên hệ trực tiếp qua email, Upwork hoặc Zalo — tôi thường phản hồi trong vòng 24 giờ."
     },
     "email": "anhpham061102@gmail.com",
     "socials": [

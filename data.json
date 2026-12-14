@@ -202,6 +202,10 @@
           { "en": "Video Editing", "vi": "Edit video" },
           "CapCut"
         ],
+        "image": {
+          "src": "assets/projects/vifon-tiktok-shop/cover.jpg",
+          "alt": { "en": "Vifon TikTok Shop — Mì Bò Xốt Vang Vifon video thumbnail", "vi": "Ảnh bìa video Mì Bò Xốt Vang Vifon trên TikTok Shop" }
+        },
         "links": [
           { "label": { "en": "Watch Video", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4" }
         ],

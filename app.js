@@ -11,6 +11,8 @@
   const STORE_KEY = 'pda-lang';
   let lang = 'en';
   let DATA = null;
+  let openGroups = null;
+  let shouldScrollToProjects = false;
 
   /* ---------- helpers ---------- */
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
@@ -43,6 +45,10 @@
     play: (s = 14) => svg(s, s, '<polygon points="6 4 20 12 6 20 6 4"/>'),
     file: (s = 14) => svg(s, s, '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'),
     image: (s = 14) => svg(s, s, '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>'),
+    chevron: () => svg(18, 18, '<path d="m6 9 6 6 6-6"/>', 'class="acc-chevron"'),
+    video: (s = 18) => svg(s, s, '<rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/>'),
+    palette: (s = 18) => svg(s, s, '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    spark: (s = 18) => svg(s, s, '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>'),
     star: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
     monitor: (c) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
     github: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>',
@@ -205,7 +211,7 @@
     </section>`;
   }
 
-  function renderProject(p, i) {
+  function renderProject(p, i, inAccordion) {
     const th = THEMES[p.theme] || THEMES.rice;
     const icon = (ICONS[p.icon] || ICONS.star)(th.accent);
     const tile = `<div style="width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,0.75);border:1px solid rgba(${th.rgb},0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px rgba(${th.rgb},0.45);">${icon}</div>`;
@@ -238,8 +244,9 @@
             }).join('')}
             </div>` : '';
 
+    const revealCls = inAccordion ? '' : ` reveal reveal-delay-${(i % 2) + 1}`;
     return `
-        <article class="liquid-glass-card project-card${p.featured ? ' is-featured' : ''} reveal reveal-delay-${(i % 2) + 1}">
+        <article class="liquid-glass-card project-card${p.featured ? ' is-featured' : ''}${revealCls}">
           <div class="project-visual">${visual}</div>
           <div class="project-content">
             <div class="project-badges">${badges}</div>
@@ -250,15 +257,75 @@
         </article>`;
   }
 
+  function formatProjectCount(n) {
+    if (n === 1) {
+      const tpl = DATA && DATA.ui && DATA.ui.projectCountOne ? t(DATA.ui.projectCountOne) : '1 project';
+      return esc(tpl);
+    }
+    const tpl = DATA && DATA.ui && DATA.ui.projectCountMany ? t(DATA.ui.projectCountMany) : '{n} projects';
+    return esc(String(tpl).replace('{n}', String(n)));
+  }
+
+  function initOpenGroups(groups) {
+    if (openGroups !== null) return;
+    openGroups = new Set();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('open') || params.get('cat') || '').trim().toLowerCase();
+      if (requested && groups.some((g) => String(g.id).toLowerCase() === requested)) {
+        const matched = groups.find((g) => String(g.id).toLowerCase() === requested);
+        openGroups.add(matched.id);
+        shouldScrollToProjects = true;
+        return;
+      }
+    } catch (e) { /* ignore malformed URL */ }
+    if (groups.length) openGroups.add(groups[0].id);
+  }
+
   function renderProjects(d) {
     const p = d.projects;
+    if (Array.isArray(p.groups) && p.groups.length) {
+      initOpenGroups(p.groups);
+      const accHtml = p.groups.map((g, gi) => {
+        const id = esc(g.id);
+        const isOpen = openGroups.has(g.id);
+        const items = Array.isArray(g.items) ? g.items : [];
+        const iconSvg = ICONS[g.icon] ? ICONS[g.icon](18) : ICONS.spark(18);
+        return `
+        <div class="project-accordion${isOpen ? ' is-open' : ''} reveal reveal-delay-${(gi % 3) + 1}">
+          <button type="button" class="project-acc-trigger" id="acc-trigger-${id}" aria-expanded="${isOpen}" aria-controls="acc-panel-${id}" data-acc-id="${id}">
+            <span class="acc-icon" aria-hidden="true">${iconSvg}</span>
+            <span class="acc-meta">
+              <span class="acc-title">${tx(g.title)}</span>
+              ${g.subtitle ? `<span class="acc-subtitle">${tx(g.subtitle)}</span>` : ''}
+            </span>
+            <span class="acc-count">${formatProjectCount(items.length)}</span>
+            ${ICONS.chevron()}
+          </button>
+          <div class="project-acc-panel" id="acc-panel-${id}" role="region" aria-labelledby="acc-trigger-${id}">
+            <div class="project-acc-inner">
+              <div class="projects-grid">${items.map((item, idx) => renderProject(item, idx, true)).join('')}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      return `
+    <section id="projects">
+      <div class="reveal">
+        <span class="section-label">${tx(p.label)}</span>
+        <h2 class="section-title">${fmt(p.title)}</h2>
+      </div>
+      <div class="projects-accordion-list">${accHtml}
+      </div>
+    </section>`;
+    }
     return `
     <section id="projects">
       <div class="reveal">
         <span class="section-label">${tx(p.label)}</span>
         <h2 class="section-title">${fmt(p.title)}</h2>
       </div>
-      <div class="projects-grid">${p.items.map(renderProject).join('')}
+      <div class="projects-grid">${(p.items || []).map((item, idx) => renderProject(item, idx, false)).join('')}
       </div>
     </section>`;
   }
@@ -423,6 +490,28 @@
 
     // Language switch
     document.getElementById('langSwitch').addEventListener('click', () => setLang(lang === 'en' ? 'vi' : 'en'));
+
+    // Project category accordions
+    document.querySelectorAll('.project-acc-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-acc-id');
+        const wrap = btn.closest('.project-accordion');
+        if (!id || !wrap || !openGroups) return;
+        const willOpen = !openGroups.has(id);
+        if (willOpen) openGroups.add(id);
+        else openGroups.delete(id);
+        wrap.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    if (shouldScrollToProjects) {
+      shouldScrollToProjects = false;
+      requestAnimationFrame(() => {
+        const el = document.getElementById('projects');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     // Email copy
     const emailChip = document.getElementById('emailChip');

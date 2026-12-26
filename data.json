@@ -29,6 +29,8 @@
     "featuredComingSoon": { "en": "In Progress", "vi": "Đang hoàn thiện" },
     "copy": { "en": "Copy", "vi": "Sao chép" },
     "copied": { "en": "Copied ✓", "vi": "Đã chép ✓" },
+    "projectCountOne": { "en": "1 project", "vi": "1 dự án" },
+    "projectCountMany": { "en": "{n} projects", "vi": "{n} dự án" },
     "copyHint": { "en": "Click to copy email address", "vi": "Nhấn để sao chép địa chỉ email" },
     "sendEmail": { "en": "Send Email", "vi": "Gửi email" },
     "connect": { "en": "Direct Channels", "vi": "Kênh liên hệ" },
@@ -146,76 +148,133 @@
   "projects": {
     "label": { "en": "Selected Work", "vi": "Dự án thực tế" },
     "title": { "en": "Case Studies &\nProduction Samples.", "vi": "Dự án tiêu biểu &\nSản phẩm thực chiến." },
-    "items": [
+    "groups": [
       {
-        "featured": true,
-        "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
-        "description": {
-          "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.",
-          "vi": "Booklet A4 8 trang thiết kế trên **Canva**, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Bố cục đặt trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý sạch dòng mồ côi để trang đôi thoáng và liền mạch. Hình ảnh được chỉnh theo bảng màu dịu ấm đồng bộ, xuất file hoàn chỉnh có **bleed 3 mm kèm crop marks** và sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+        "id": "edit",
+        "icon": "video",
+        "title": { "en": "Video Editing & Motion", "vi": "Edit Video & Motion" },
+        "subtitle": {
+          "en": "9:16 commercials, TikTok Shop spots, motion typography & conversion pacing",
+          "vi": "Video quảng cáo 9:16, TikTok Shop, motion typography & dựng nhịp chuyển đổi"
         },
-        "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
-        "tags": [
-          "Canva",
-          { "en": "Editorial Grid", "vi": "Dàn trang lưới" },
-          { "en": "3mm Bleed & Crop Marks", "vi": "Bleed 3mm & Crop Marks" },
-          { "en": "A3 Imposition", "vi": "Bình trang A3" }
-        ],
-        "image": {
-          "src": "assets/projects/calm-workspace/cover.jpg",
-          "alt": { "en": "Front and back cover of The Calm Workspace booklet", "vi": "Bìa trước và bìa sau của booklet The Calm Workspace" }
-        },
-        "links": [
-          { "label": { "en": "Read Digital PDF", "vi": "Xem file PDF" }, "href": "assets/projects/calm-workspace/The-Calm-Workspace_DIGITAL.pdf", "icon": "file" },
-          { "label": { "en": "Page Spreads", "vi": "Các trang đôi" }, "href": "assets/projects/calm-workspace/spreads.jpg", "icon": "image" },
-          { "label": { "en": "Print Imposition", "vi": "Sơ đồ bình trang" }, "href": "assets/projects/calm-workspace/imposition.jpg", "icon": "image" }
+        "items": [
+          {
+            "title": { "en": "NÂU.LAB — Specialty Coffee Spec Commercial (9:16)", "vi": "NÂU.LAB — Video Quảng Cáo Cà Phê Thủ Công (9:16)" },
+            "description": {
+              "en": "A vertical 9:16 brand commercial crafted for **Reels, TikTok & Shorts ads**. Built with kinetic **motion typography**, a warm specialty-coffee color grade, animated product spec cards (**1.500m · 204°C · 48H**), 3 USP conversion cards, and a clear launch offer CTA (**ĐẶT NGAY – GIẢM 30%**) synced to upbeat pacing.",
+              "vi": "Video quảng cáo thương hiệu dọc 9:16 tối ưu cho **Reels, TikTok & Shorts Ads**. Kết hợp **motion typography** sắc nét, bảng màu nâu ấm chuẩn cà phê specialty, thẻ thông số động (**1.500m · 204°C · 48H**), 3 thẻ USP thuyết phục và CTA ưu đãi rõ ràng (**ĐẶT NGAY – GIẢM 30%**) ăn khớp nhịp nhạc."
+            },
+            "category": { "en": "Brand Commercial & Motion", "vi": "Quảng cáo Thương hiệu & Motion" },
+            "tags": [
+              "9:16 Vertical Ads",
+              { "en": "Motion Typography", "vi": "Motion Typography" },
+              { "en": "Sound & Pacing", "vi": "Âm thanh & Nhịp dựng" },
+              "F&B Commercial"
+            ],
+            "image": {
+              "src": "assets/projects/nau-lab-coffee/cover.jpg",
+              "alt": { "en": "NÂU.LAB specialty coffee vertical commercial showcase", "vi": "Khung hình video quảng cáo cà phê thủ công NÂU.LAB" }
+            },
+            "links": [
+              { "label": { "en": "Watch Commercial (36s)", "vi": "Xem video quảng cáo (36s)" }, "href": "assets/projects/nau-lab-coffee/nau-lab-commercial.mp4", "icon": "play" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          },
+          {
+            "title": { "en": "Vifon TikTok Shop — 3-Minute Recipe Spot", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
+            "description": {
+              "en": "A vertical 9:16 commercial spot produced end-to-end for **Vifon's official TikTok Shop** (*Stewed Beef Noodles*). I wrote the conversion hook, filmed the cooking sequence, and edited pacing, captions, and sound design in **CapCut** to drive product clicks within the first three seconds.",
+              "vi": "Video dọc 9:16 sản xuất trọn gói cho gian hàng **TikTok Shop chính thức của Vifon** (*Mì Bò Xốt Vang*). Tôi trực tiếp viết kịch bản mở đầu giữ chân (hook), tự quay các cảnh chế biến và dựng nhịp cắt, phụ đề, âm thanh trên **CapCut** nhằm tối ưu tỷ lệ bấm vào giỏ hàng."
+            },
+            "category": { "en": "Short-Form Video & TikTok Shop", "vi": "Video ngắn & TikTok Shop" },
+            "tags": [
+              "TikTok Shop (9:16)",
+              { "en": "Hook & Scriptwriting", "vi": "Kịch bản & Hook" },
+              { "en": "Filming", "vi": "Tự quay" },
+              "CapCut"
+            ],
+            "image": {
+              "src": "assets/projects/vifon-tiktok-shop/cover.jpg",
+              "alt": { "en": "Vifon TikTok Shop — Mì Bò Xốt Vang Vifon video thumbnail", "vi": "Ảnh bìa video Mì Bò Xốt Vang Vifon trên TikTok Shop" }
+            },
+            "links": [
+              { "label": { "en": "Watch Commercial", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4", "icon": "play" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          }
         ]
       },
       {
-        "title": { "en": "Diyu: Guided Descent — Zero-Edit AI Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu tự động hóa 100% bằng AI" },
-        "description": {
-          "en": "A long-form mythology documentary on Diyu (the Chinese underworld) built through a fully automated AI pipeline I architected. Research, episodic scripting, voice narration, scene generation, and final video assembly were all executed by orchestrated AI agents **with zero manual timeline editing**. Below is a 2-minute excerpt from Part 1 covering the Ghost Gate of Fengdu, Ox-Head & Horse-Face, and the Mirror of Retribution.",
-          "vi": "Phim tư liệu thần thoại dài về Diyu (âm phủ Trung Hoa), sản xuất qua pipeline AI tự động hoàn toàn do tôi thiết kế và điều phối: từ nghiên cứu tư liệu, viết kịch bản, lồng tiếng, tạo minh họa phân cảnh đến ghép render thành phẩm **không cần cắt dựng thủ công**. Bên dưới là trích đoạn 2 phút của Phần 1 đi qua Quỷ Môn Quan Phong Đô, Ngưu Đầu – Mã Diện và Nghiệt Kính Đài."
+        "id": "design",
+        "icon": "palette",
+        "title": { "en": "Graphic & Editorial Design", "vi": "Thiết kế Ấn phẩm & Đồ họa" },
+        "subtitle": {
+          "en": "Canva, Photopea & Photoshop — print-ready booklets, brand visuals & layouts",
+          "vi": "Canva, Photopea & Photoshop — booklet chuẩn in, ấn phẩm truyền thông & dàn trang"
         },
-        "category": { "en": "AI Video Pipeline", "vi": "Pipeline Video AI" },
-        "tags": [
-          "Claude Agents",
-          { "en": "Automated Video Pipeline", "vi": "Tự động hóa video" },
-          "Voice Synthesis",
-          { "en": "Long-Form YouTube", "vi": "YouTube dạng dài" }
-        ],
-        "image": {
-          "src": "assets/projects/diyu-guided-descent/cover.jpg",
-          "alt": { "en": "Diyu: Guided Descent — mythology documentary cover", "vi": "Ảnh bìa phim tư liệu Diyu: Guided Descent" }
-        },
-        "links": [
-          { "label": { "en": "Watch 2-min Excerpt", "vi": "Xem trích đoạn 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4", "icon": "play" }
-        ],
-        "theme": "rice",
-        "icon": "star"
+        "items": [
+          {
+            "featured": true,
+            "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
+            "description": {
+              "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.",
+              "vi": "Booklet A4 8 trang thiết kế trên **Canva**, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Bố cục đặt trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý sạch dòng mồ côi để trang đôi thoáng và liền mạch. Hình ảnh được chỉnh theo bảng màu dịu ấm đồng bộ, xuất file hoàn chỉnh có **bleed 3 mm kèm crop marks** và sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+            },
+            "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
+            "tags": [
+              "Canva",
+              { "en": "Editorial Grid", "vi": "Dàn trang lưới" },
+              { "en": "3mm Bleed & Crop Marks", "vi": "Bleed 3mm & Crop Marks" },
+              { "en": "A3 Imposition", "vi": "Bình trang A3" }
+            ],
+            "image": {
+              "src": "assets/projects/calm-workspace/cover.jpg",
+              "alt": { "en": "Front and back cover of The Calm Workspace booklet", "vi": "Bìa trước và bìa sau của booklet The Calm Workspace" }
+            },
+            "links": [
+              { "label": { "en": "Read Digital PDF", "vi": "Xem file PDF" }, "href": "assets/projects/calm-workspace/The-Calm-Workspace_DIGITAL.pdf", "icon": "file" },
+              { "label": { "en": "Page Spreads", "vi": "Các trang đôi" }, "href": "assets/projects/calm-workspace/spreads.jpg", "icon": "image" },
+              { "label": { "en": "Print Imposition", "vi": "Sơ đồ bình trang" }, "href": "assets/projects/calm-workspace/imposition.jpg", "icon": "image" }
+            ]
+          }
+        ]
       },
       {
-        "title": { "en": "Vifon TikTok Shop — 3-Minute Recipe Spot", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
-        "description": {
-          "en": "A vertical 9:16 commercial spot produced end-to-end for **Vifon's official TikTok Shop** (*Stewed Beef Noodles*). I wrote the conversion hook, filmed the cooking sequence, and edited pacing, captions, and sound design in **CapCut** to drive product clicks within the first three seconds.",
-          "vi": "Video dọc 9:16 sản xuất trọn gói cho gian hàng **TikTok Shop chính thức của Vifon** (*Mì Bò Xốt Vang*). Tôi trực tiếp viết kịch bản mở đầu giữ chân (hook), tự quay các cảnh chế biến và dựng nhịp cắt, phụ đề, âm thanh trên **CapCut** nhằm tối ưu tỷ lệ bấm vào giỏ hàng."
+        "id": "ai",
+        "icon": "spark",
+        "title": { "en": "AI Pipelines & YouTube Operations", "vi": "Pipeline AI & Vận hành YouTube" },
+        "subtitle": {
+          "en": "Automated end-to-end video pipelines, YouTube SEO & multi-channel workflows",
+          "vi": "Tự động hóa sản xuất video bằng AI, tối ưu SEO & vận hành đa kênh YouTube"
         },
-        "category": { "en": "Short-Form Video & TikTok Shop", "vi": "Video ngắn & TikTok Shop" },
-        "tags": [
-          "TikTok Shop (9:16)",
-          { "en": "Hook & Scriptwriting", "vi": "Kịch bản & Hook" },
-          { "en": "Filming", "vi": "Tự quay" },
-          "CapCut"
-        ],
-        "image": {
-          "src": "assets/projects/vifon-tiktok-shop/cover.jpg",
-          "alt": { "en": "Vifon TikTok Shop — Mì Bò Xốt Vang Vifon video thumbnail", "vi": "Ảnh bìa video Mì Bò Xốt Vang Vifon trên TikTok Shop" }
-        },
-        "links": [
-          { "label": { "en": "Watch Commercial", "vi": "Xem video" }, "href": "assets/projects/vifon-tiktok-shop/edit-vifon.mp4", "icon": "play" }
-        ],
-        "theme": "rice",
-        "icon": "star"
+        "items": [
+          {
+            "featured": true,
+            "title": { "en": "Diyu: Guided Descent — Zero-Edit AI Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu tự động hóa 100% bằng AI" },
+            "description": {
+              "en": "A long-form mythology documentary on Diyu (the Chinese underworld) built through a fully automated AI pipeline I architected. Research, episodic scripting, voice narration, scene generation, and final video assembly were all executed by orchestrated AI agents **with zero manual timeline editing**. Below is a 2-minute excerpt from Part 1 covering the Ghost Gate of Fengdu, Ox-Head & Horse-Face, and the Mirror of Retribution.",
+              "vi": "Phim tư liệu thần thoại dài về Diyu (âm phủ Trung Hoa), sản xuất qua pipeline AI tự động hoàn toàn do tôi thiết kế và điều phối: từ nghiên cứu tư liệu, viết kịch bản, lồng tiếng, tạo minh họa phân cảnh đến ghép render thành phẩm **không cần cắt dựng thủ công**. Bên dưới là trích đoạn 2 phút của Phần 1 đi qua Quỷ Môn Quan Phong Đô, Ngưu Đầu – Mã Diện và Nghiệt Kính Đài."
+            },
+            "category": { "en": "AI Video Pipeline", "vi": "Pipeline Video AI" },
+            "tags": [
+              "Claude Agents",
+              { "en": "Automated Video Pipeline", "vi": "Tự động hóa video" },
+              "Voice Synthesis",
+              { "en": "Long-Form YouTube", "vi": "YouTube dạng dài" }
+            ],
+            "image": {
+              "src": "assets/projects/diyu-guided-descent/cover.jpg",
+              "alt": { "en": "Diyu: Guided Descent — mythology documentary cover", "vi": "Ảnh bìa phim tư liệu Diyu: Guided Descent" }
+            },
+            "links": [
+              { "label": { "en": "Watch 2-min Excerpt", "vi": "Xem trích đoạn 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4", "icon": "play" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          }
+        ]
       }
     ]
   },

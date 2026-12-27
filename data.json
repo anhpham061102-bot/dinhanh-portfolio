@@ -182,6 +182,29 @@
             "icon": "star"
           },
           {
+            "title": { "en": "Retention Edit — Hormozi / Ali Abdaal Talking-Head Reel (9:16)", "vi": "Retention Edit — Video Talking-Head Kiểu Hormozi / Ali Abdaal (9:16)" },
+            "description": {
+              "en": "A high-retention vertical podcast/creator reel built with **multi-angle jump cuts**, alternating punch-in zooms, **50/50 split-screen B-roll**, animated glassmorphic callout cards (**90% drop-off · 3-part fix · +300% chart**), **word-by-word dynamic captions** with power-word pops, and crisp SFX layered over a ducked music bed.\n\n*Note: Spec / self-initiated project created to demonstrate talking-head retention editing & motion graphics capabilities.*",
+              "vi": "Video dọc 9:16 phong cách Podcast / Personal Branding giữ chân cao: **jump-cut đa góc máy**, punch-in zoom theo nhịp nói, **split-screen B-roll 50/50**, thẻ đồ họa động (**90% drop-off · 3-part fix · biểu đồ +300%**), **phụ đề chạy từng từ** nổi bật từ khóa và sound design (whoosh, pop, click) kết hợp nhạc nền ducking.\n\n*Lưu ý: Đây là dự án giả định (spec project) nhằm minh họa năng lực dựng video Talking-Head giữ chân và motion graphics.*"
+            },
+            "category": { "en": "Talking-Head & Retention Edit", "vi": "Talking-Head & Dựng Giữ Chân" },
+            "tags": [
+              "Hormozi / Ali Abdaal Style",
+              { "en": "Dynamic Captions", "vi": "Phụ đề động từng từ" },
+              { "en": "B-Roll & Split-Screen", "vi": "B-Roll & Split-Screen" },
+              "Sound Design"
+            ],
+            "image": {
+              "src": "assets/projects/talking-head-spec/cover.jpg",
+              "alt": { "en": "Talking-head retention edit showcase with dynamic captions and B-roll", "vi": "Khung hình video Talking-Head phong cách Hormozi / Ali Abdaal" }
+            },
+            "links": [
+              { "label": { "en": "Watch Retention Reel (42s)", "vi": "Xem video Talking-Head (42s)" }, "href": "assets/projects/talking-head-spec/talking-head-spec.mp4", "icon": "play" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          },
+          {
             "title": { "en": "Vifon TikTok Shop — 3-Minute Recipe Spot", "vi": "Vifon TikTok Shop — Video ngắn tự sản xuất trọn gói" },
             "description": {
               "en": "A vertical 9:16 commercial spot produced end-to-end for **Vifon's official TikTok Shop** (*Stewed Beef Noodles*). I wrote the conversion hook, filmed the cooking sequence, and edited pacing, captions, and sound design in **CapCut** to drive product clicks within the first three seconds.",

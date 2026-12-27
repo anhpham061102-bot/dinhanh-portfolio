@@ -161,8 +161,8 @@
           {
             "title": { "en": "NÂU.LAB — Specialty Coffee Spec Commercial (9:16)", "vi": "NÂU.LAB — Video Quảng Cáo Cà Phê Thủ Công (9:16)" },
             "description": {
-              "en": "A vertical 9:16 brand commercial crafted for **Reels, TikTok & Shorts ads**. Built with kinetic **motion typography**, a warm specialty-coffee color grade, animated product spec cards (**1.500m · 204°C · 48H**), 3 USP conversion cards, and a clear launch offer CTA (**ĐẶT NGAY – GIẢM 30%**) synced to upbeat pacing.",
-              "vi": "Video quảng cáo thương hiệu dọc 9:16 tối ưu cho **Reels, TikTok & Shorts Ads**. Kết hợp **motion typography** sắc nét, bảng màu nâu ấm chuẩn cà phê specialty, thẻ thông số động (**1.500m · 204°C · 48H**), 3 thẻ USP thuyết phục và CTA ưu đãi rõ ràng (**ĐẶT NGAY – GIẢM 30%**) ăn khớp nhịp nhạc."
+              "en": "A vertical 9:16 brand commercial crafted for **Reels, TikTok & Shorts ads**. Built with kinetic **motion typography**, a warm specialty-coffee color grade, animated product spec cards (**1.500m · 204°C · 48H**), 3 USP conversion cards, and a clear launch offer CTA (**ĐẶT NGAY – GIẢM 30%**) synced to upbeat pacing.\n\n*Note: Spec / self-initiated project created to demonstrate commercial video editing & motion typography capabilities.*",
+              "vi": "Video quảng cáo thương hiệu dọc 9:16 tối ưu cho **Reels, TikTok & Shorts Ads**. Kết hợp **motion typography** sắc nét, bảng màu nâu ấm chuẩn cà phê specialty, thẻ thông số động (**1.500m · 204°C · 48H**), 3 thẻ USP thuyết phục và CTA ưu đãi rõ ràng (**ĐẶT NGAY – GIẢM 30%**) ăn khớp nhịp nhạc.\n\n*Lưu ý: Đây là dự án giả định (spec project) nhằm minh họa năng lực dựng video quảng cáo và motion typography.*"
             },
             "category": { "en": "Brand Commercial & Motion", "vi": "Quảng cáo Thương hiệu & Motion" },
             "tags": [
@@ -216,11 +216,35 @@
         },
         "items": [
           {
-            "featured": true,
+            "title": { "en": "US Emergency & Life-Admin Binder — 62-Page Etsy Digital Product", "vi": "US Emergency & Life-Admin Binder — Bộ Ấn Phẩm Số 62 Trang (Etsy)" },
+            "description": {
+              "en": "A commercial 62-page **US Letter** digital binder designed for **Etsy** with dual **fillable & printable PDF** editions. Structured across **7 US-standard life-admin sections**, a **1-Hour Quick-Start Pack**, completed sample pages, interactive form fields compatible with free Adobe Acrobat Reader, and a cohesive Etsy listing image suite.",
+              "vi": "Bộ ấn phẩm số thương mại **62 trang khổ US Letter** thiết kế cho **Etsy**, gồm cả bản **PDF điền trực tiếp (Fillable)** và bản **in ấn (Printable)**. Cấu trúc **7 phần chuẩn Mỹ**, kèm **Quick-Start Pack 1 giờ**, các trang ví dụ đã điền mẫu, ô nhập liệu tương tác trên Adobe Acrobat Reader và trọn bộ ảnh/video listing bán hàng."
+            },
+            "category": { "en": "Digital Product & Print Design", "vi": "Ấn phẩm số & Thiết kế Etsy" },
+            "tags": [
+              "Etsy Digital Product",
+              { "en": "62-Page Fillable PDF", "vi": "PDF Điền Trực Tiếp (62 trang)" },
+              { "en": "US Letter Print-Ready", "vi": "Chuẩn in US Letter" },
+              { "en": "Listing Visuals", "vi": "Ảnh Listing Thương Mại" }
+            ],
+            "image": {
+              "src": "assets/projects/us-emergency-binder/cover.jpg",
+              "alt": { "en": "US Emergency & Life-Admin Binder 62-page Etsy product hero showcase", "vi": "Ảnh giới thiệu bộ ấn phẩm số 62 trang US Emergency & Life-Admin Binder trên Etsy" }
+            },
+            "links": [
+              { "label": { "en": "Try 3-Page Fillable PDF", "vi": "Thử file PDF điền trực tiếp (3 trang)" }, "href": "assets/projects/us-emergency-binder/Sample_3Pages_Fillable.pdf", "icon": "file" },
+              { "label": { "en": "Watch 10s Showcase", "vi": "Xem video showcase 10s" }, "href": "assets/projects/us-emergency-binder/showcase.mp4", "icon": "play" },
+              { "label": { "en": "Fillable UI Preview", "vi": "Xem minh họa giao diện PDF" }, "href": "assets/projects/us-emergency-binder/fillable-demo.jpg", "icon": "image" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          },
+          {
             "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
             "description": {
-              "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.",
-              "vi": "Booklet A4 8 trang thiết kế trên **Canva**, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Bố cục đặt trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý sạch dòng mồ côi để trang đôi thoáng và liền mạch. Hình ảnh được chỉnh theo bảng màu dịu ấm đồng bộ, xuất file hoàn chỉnh có **bleed 3 mm kèm crop marks** và sơ đồ bình trang đóng gáy ghim trên hai tờ A3."
+              "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.\n\n*Note: Self-initiated concept project created to demonstrate print-ready editorial layout and imposition skills.*",
+              "vi": "Booklet A4 8 trang thiết kế trên **Canva**, xoay quanh chủ đề góc làm việc tối giản và tĩnh lặng. Bố cục đặt trên hệ lưới cột với lề thống nhất ở mọi trang. Typography được giữ gọn với một kiểu tiêu đề và một kiểu nội dung, chữ căn đều và xử lý sạch dòng mồ côi để trang đôi thoáng và liền mạch. Hình ảnh được chỉnh theo bảng màu dịu ấm đồng bộ, xuất file hoàn chỉnh có **bleed 3 mm kèm crop marks** và sơ đồ bình trang đóng gáy ghim trên hai tờ A3.\n\n*Lưu ý: Đây là dự án giả định / tự khởi xướng nhằm minh họa kỹ năng dàn trang ấn phẩm và bình trang chuẩn in.*"
             },
             "category": { "en": "Print & Editorial Design", "vi": "Thiết kế ấn phẩm & dàn trang" },
             "tags": [
@@ -251,7 +275,30 @@
         },
         "items": [
           {
-            "featured": true,
+            "title": { "en": "Ngựa Kinh Tế — Viral Vietnamese Finance Explainer (Excerpt)", "vi": "Ngựa Kinh Tế — Video Phân Tích Kinh Tế & Tài Chính (Trích đoạn)" },
+            "description": {
+              "en": "Excerpt from the top-performing episode on my Vietnamese personal-finance YouTube channel **Ngựa Kinh Tế** (@nguakinhte02) — analyzing VinFast & Vietnam's EV market (*\"VinFast có thống trị ô tô Việt Nam? Ai trả 185 triệu cho bạn?\"*). Built with hook-first scripting, mascot-driven storytelling, clear data visual callouts, and YouTube SEO packaging.",
+              "vi": "Trích đoạn từ tập video thành công nhất trên kênh YouTube tài chính **Ngựa Kinh Tế** (@nguakinhte02) — bóc tách bài toán thị trường xe điện VinFast (*\"VinFast có thống trị ô tô Việt Nam? Ai trả 185 triệu cho bạn?\"*). Triển khai trọn gói từ kịch bản giữ chân (hook), dẫn chuyện qua nhân vật linh vật, minh họa số liệu trực quan đến tối ưu SEO YouTube."
+            },
+            "category": { "en": "YouTube Channel & Explainer", "vi": "Kênh YouTube & Video Explainer" },
+            "tags": [
+              "YouTube (@nguakinhte02)",
+              { "en": "Finance & Economics", "vi": "Tài chính & Kinh tế" },
+              { "en": "Explainer Editing", "vi": "Dựng Video Explainer" },
+              "YouTube SEO"
+            ],
+            "image": {
+              "src": "assets/projects/ngua-kinh-te-vinfast/cover.jpg",
+              "alt": { "en": "Ngựa Kinh Tế — VinFast financial explainer video cover", "vi": "Ảnh bìa video phân tích VinFast của kênh Ngựa Kinh Tế" }
+            },
+            "links": [
+              { "label": { "en": "Watch Excerpt", "vi": "Xem trích đoạn ngắn" }, "href": "assets/projects/ngua-kinh-te-vinfast/excerpt.mp4", "icon": "play" },
+              { "label": { "en": "Visit Channel", "vi": "Xem kênh YouTube" }, "href": "https://www.youtube.com/@nguakinhte02", "icon": "arrowPlain" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          },
+          {
             "title": { "en": "Diyu: Guided Descent — Zero-Edit AI Documentary", "vi": "Diyu: Guided Descent — Phim tư liệu tự động hóa 100% bằng AI" },
             "description": {
               "en": "A long-form mythology documentary on Diyu (the Chinese underworld) built through a fully automated AI pipeline I architected. Research, episodic scripting, voice narration, scene generation, and final video assembly were all executed by orchestrated AI agents **with zero manual timeline editing**. Below is a 2-minute excerpt from Part 1 covering the Ghost Gate of Fengdu, Ox-Head & Horse-Face, and the Mirror of Retribution.",
@@ -270,6 +317,41 @@
             },
             "links": [
               { "label": { "en": "Watch 2-min Excerpt", "vi": "Xem trích đoạn 2 phút" }, "href": "assets/projects/diyu-guided-descent/preview.mp4", "icon": "play" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          }
+        ]
+      },
+      {
+        "id": "web",
+        "icon": "globe",
+        "title": { "en": "Web & Interactive Prototyping", "vi": "Thiết kế Web & Vibe Coding" },
+        "subtitle": {
+          "en": "Next.js, Tailwind CSS & AI-assisted web development — storefronts & landing pages",
+          "vi": "Next.js, Tailwind CSS & Vibe Coding — website bán hàng, showroom & landing page"
+        },
+        "items": [
+          {
+            "featured": true,
+            "title": { "en": "Quần áo Thảo Nga — Bilingual Fashion E-Commerce Showroom", "vi": "Quần áo Thảo Nga — Website Showroom Thời Trang Song Ngữ" },
+            "description": {
+              "en": "A modern, minimalist bilingual fashion storefront built with **Next.js 16, React 19, TypeScript & Tailwind CSS**. Features EN/VI language switching, category filtering, Quick View modal, shopping cart drawer, wishlist, order/checkout flow, and an interactive chatbot demo widget.\n\n*Note: Interactive concept & demo showroom website inspired by a 15-year local family business — no real e-commerce transactions are processed.*",
+              "vi": "Website showroom thời trang song ngữ phong cách tối giản, xây dựng bằng **Next.js 16, React 19, TypeScript & Tailwind CSS**. Tích hợp chuyển đổi ngôn ngữ VI/EN, lọc danh mục, modal xem nhanh sản phẩm (Quick View), giỏ hàng trượt, danh sách yêu thích, luồng đặt hàng và chatbot demo tương tác.\n\n*Lưu ý: Đây là website demo mô phỏng thuộc Portfolio (lấy cảm hứng từ cửa hàng Quần áo Thảo Nga) — không thực hiện giao dịch mua bán thật.*"
+            },
+            "category": { "en": "E-Commerce Web & Vibe Coding", "vi": "Website Bán Hàng & Vibe Coding" },
+            "tags": [
+              "Next.js & React",
+              "Tailwind CSS",
+              { "en": "Bilingual (VI / EN)", "vi": "Song ngữ (VI / EN)" },
+              { "en": "Cart & Chatbot UI", "vi": "Giỏ hàng & Chatbot UI" }
+            ],
+            "image": {
+              "src": "assets/projects/quan-ao-thao-nga/cover.jpg",
+              "alt": { "en": "Quần áo Thảo Nga editorial lookbook fashion storefront", "vi": "Giao diện showroom thời trang Quần áo Thảo Nga" }
+            },
+            "links": [
+              { "label": { "en": "Visit Live Website", "vi": "Mở Website Trực Tiếp" }, "href": "https://quan-ao-thao-nga.vercel.app", "icon": "arrowPlain" }
             ],
             "theme": "rice",
             "icon": "star"

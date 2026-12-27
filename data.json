@@ -264,6 +264,30 @@
             "icon": "star"
           },
           {
+            "title": { "en": "SOLÈNE Botanicals — Reusable Instagram Template Kit (6 Templates)", "vi": "SOLÈNE Botanicals — Bộ 6 Template Instagram Tái Sử Dụng (Canva)" },
+            "description": {
+              "en": "A reusable **Canva Instagram template kit** built for a luxury botanical skincare brand (**SOLÈNE Botanicals**). Includes **6 independent 3:4 portrait layouts** (Quote Manifesto, 3-Step Checklist, Product Spotlight, 5-Star Testimonial, Promo Offer with drag-and-drop photo frame, and Reels Cover) engineered for daily posting and cohesive 3×2 profile grids.\n\n*Note: Spec / self-initiated project created to demonstrate branded social-media template systems in Canva.*",
+              "vi": "Bộ **template Instagram tái sử dụng trên Canva** thiết kế cho thương hiệu chăm sóc da thảo mộc cao cấp (**SOLÈNE Botanicals**). Gồm **6 bố cục dọc 3:4 độc lập** (Quote thương hiệu, Checklist 3 bước, Giới thiệu sản phẩm, Feedback 5 sao, Ưu đãi kèm khung kéo thả ảnh và Bìa Reels) giúp khách hàng dễ dàng thay ảnh/chữ đăng hằng ngày mà vẫn đồng bộ lưới 3×2.\n\n*Lưu ý: Đây là dự án giả định (spec project) nhằm minh họa năng lực thiết kế hệ thống template nhận diện thương hiệu trên Canva.*"
+            },
+            "category": { "en": "Social Media Template Kit", "vi": "Bộ Template Mạng Xã Hội" },
+            "tags": [
+              "Canva Templates",
+              { "en": "6 Reusable Layouts", "vi": "6 Bố Cục Tái Sử Dụng" },
+              { "en": "3×2 Grid System", "vi": "Hệ Lưới Instagram 3×2" },
+              "Brand Identity"
+            ],
+            "image": {
+              "src": "assets/projects/solene-instagram-kit/cover.jpg",
+              "alt": { "en": "SOLÈNE Botanicals reusable Canva Instagram template kit showcase", "vi": "Bộ 6 template Instagram tái sử dụng SOLÈNE Botanicals trên Canva" }
+            },
+            "links": [
+              { "label": { "en": "Preview on Canva", "vi": "Xem mẫu trên Canva" }, "href": "https://www.canva.com/d/LjccvyJ1aDZmetb", "icon": "arrowPlain" },
+              { "label": { "en": "View Full 3×2 Grid", "vi": "Xem ảnh Lưới 3×2 đầy đủ" }, "href": "assets/projects/solene-instagram-kit/grid-preview.jpg", "icon": "image" }
+            ],
+            "theme": "rice",
+            "icon": "star"
+          },
+          {
             "title": { "en": "The Calm Workspace — Print-Ready A4 Booklet", "vi": "The Calm Workspace — Booklet A4 sẵn sàng in" },
             "description": {
               "en": "An 8-page A4 booklet designed in **Canva** around the idea of a calm, minimal workspace. The layout sits on a column grid with consistent margins on every page. Typography stays restrained — one heading style, one body style, and justified copy cleared of widows so each spread reads open and uninterrupted. Imagery is graded to a soft, warm palette, and the final press file ships with **3 mm bleed, crop marks**, and saddle-stitch imposition across two A3 sheets.\n\n*Note: Self-initiated concept project created to demonstrate print-ready editorial layout and imposition skills.*",

@@ -122,11 +122,6 @@
         ? `<a href="${safeHref(c.href)}" class="${cls}">${icon}${tx(c.label)}</a>`
         : `<a href="${safeHref(c.href)}" class="${cls}">${tx(c.label)}${icon}</a>`;
     }).join('');
-    const metrics = p.metrics.map((m) => `
-        <div class="metric-item">
-          <span class="metric-value">${tx(m.value)}</span>
-          <span class="metric-label">${tx(m.label)}</span>
-        </div>`).join('');
     return `
     <section id="hero">
       <div class="status-badge"><span class="status-dot" aria-hidden="true"></span><span>${tx(p.status)}</span></div>
@@ -137,8 +132,6 @@
       </h1>
       <p class="hero-bio">${fmt(p.bio)}</p>
       <div class="hero-cta">${ctas}</div>
-      <div class="hero-metrics">${metrics}</div>
-      <div class="scroll-indicator" aria-hidden="true"><div class="scroll-line"></div><span class="scroll-text">${ui('scroll')}</span></div>
     </section>`;
   }
 

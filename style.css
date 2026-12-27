@@ -396,12 +396,12 @@ section {
    7. HERO SECTION
    —————————————————————————————————————————— */
 #hero {
-  min-height: min(100svh, 860px);
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 108px;
-  padding-bottom: 72px;
+  padding-top: clamp(128px, 14vh, 172px);
+  padding-bottom: clamp(56px, 7vh, 84px);
   max-width: 1160px;
 }
 
@@ -419,7 +419,7 @@ section {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: 36px;
+  margin-bottom: 28px;
   width: fit-content;
   animation: fadeSlideUp 0.8s var(--spring) both;
 }
@@ -483,7 +483,7 @@ section {
   color: var(--text-secondary);
   max-width: 560px;
   line-height: 1.72;
-  margin-bottom: 44px;
+  margin-bottom: 36px;
   animation: fadeSlideUp 1s 0.2s var(--spring) both;
 }
 

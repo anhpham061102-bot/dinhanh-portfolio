@@ -73,12 +73,6 @@
     "cta": [
       { "label": { "en": "Selected Work", "vi": "Xem dự án" }, "href": "#projects", "style": "primary", "icon": "arrow" },
       { "label": { "en": "Get in Touch", "vi": "Liên hệ" }, "href": "#contact", "style": "ghost", "icon": "mail" }
-    ],
-    "metrics": [
-      { "value": "130%", "label": { "en": "Peak Lead KPI Hit", "vi": "Đạt KPI Data Cao điểm" } },
-      { "value": "45K+", "label": { "en": "Community Managed", "vi": "Thành viên Cộng đồng" } },
-      { "value": "14 min", "label": { "en": "Zero-Edit AI Documentary", "vi": "Video AI Tự động 100%" } },
-      { "value": { "en": "End-to-End", "vi": "Trọn gói" }, "label": { "en": "AI · Video · Print · Web", "vi": "AI · Video · Ấn phẩm · Web" } }
     ]
   },
 
